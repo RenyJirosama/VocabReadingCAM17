@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge IELTS 17 — Reading Tests 1–4 Vocabulary Hub</title>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Self-Testing Masking / Blur Effect */
+        .masked-content {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .masked-content .mask-text {
+            filter: blur(7px);
+            opacity: 0.3;
+            transition: all 0.22s ease;
+        }
+        .masked-content::after {
+            content: '👁️ Nhấn để xem';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #3730a3;
+            background: rgba(238, 242, 255, 0.85);
+            border: 1px dashed #a5b4fc;
+            border-radius: 0.5rem;
+            backdrop-filter: blur(2px);
+            transition: opacity 0.18s ease;
+        }
+        .masked-content.revealed .mask-text {
+            filter: none;
+            opacity: 1;
+        }
+        .masked-content.revealed::after {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Print Handout Styling */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .masked-content .mask-text {
+                filter: none !important;
+                opacity: 1 !important;
+            }
+            .masked-content::after {
+                display: none !important;
+            }
+            #vocabGrid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+            }
+            .vocab-card {
+                break-inside: avoid;
+                border: 1px solid #94a3b8 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                padding: 10px !important;
+            }
+            header {
+                background: #ffffff !important;
+                color: #000000 !important;
+                border-bottom: 2px solid #000000 !important;
+                box-shadow: none !important;
+                padding: 12px 0 !important;
+            }
+            header h1, header p, header div {
+                color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Academic Navy Header -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border-b border-indigo-900/50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <!-- Title & Description -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold tracking-wide uppercase mb-2.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        Cambridge IELTS 17 • Complete Reading Tests 1–4 (12 Passages)
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                        Cambridge IELTS 17 — Reading Vocabulary Hub
+                    </h1>
+                    <p class="mt-1.5 text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
+                        Trọn bộ từ vựng <strong>Test 1, Test 2, Test 3 &amp; Test 4</strong> (12 bài đọc). Hỗ trợ che nghĩa/che từ khảo bài, ưu tiên từ vựng IELTS Core Band 7.0+, phát âm UK/US, Flashcard và Mini-Quiz 10 câu.
+                    </p>
+                </div>
+
+                <!-- Live Progress Counters (Scoped to Active Test) -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 shrink-0">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5 text-center">
+                        <div id="statTotal" class="font-display text-xl sm:text-2xl font-extrabold text-white">0</div>
+                        <div class="text-[11px] font-medium text-slate-300 mt-0.5">Từ của Test</div>
+                    </div>
+                    <div class="bg-amber-500/15 backdrop-blur-md border border-amber-400/30 rounded-xl px-3.5 py-2.5 text-center">
+                        <div id="statCore" class="font-display text-xl sm:text-2xl font-extrabold text-amber-300">0</div>
+                        <div class="text-[11px] font-medium text-amber-200/90 mt-0.5">IELTS Core ⭐</div>
+                    </div>
+                    <div class="bg-emerald-500/15 backdrop-blur-md border border-emerald-400/30 rounded-xl px-3.5 py-2.5 text-center">
+                        <div class="font-display text-xl sm:text-2xl font-extrabold text-emerald-300">
+                            <span id="statMastered">0</span><span id="statMasteredDenom" class="text-xs font-normal text-emerald-200/70">/0</span>
+                        </div>
+                        <div class="text-[11px] font-medium text-emerald-200/90 mt-0.5">Đã thuộc ✅</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Test Progress Bar -->
+            <div class="mt-5 no-print">
+                <div class="flex items-center justify-between text-xs text-slate-300 mb-1.5">
+                    <span id="progressLabel">Tiến độ ghi nhớ Reading Test 1</span>
+                    <span id="progressPercent" class="font-mono font-semibold text-emerald-300">0%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Control Toolbar -->
+    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+
+            <!-- Row 0: Top Test Switcher (Test 1, Test 2, Test 3, Test 4) + Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                <div id="testSwitcher" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0 w-full lg:w-auto">
+                    <button data-test="T1" class="test-tab active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-900 text-white shadow-xs whitespace-nowrap">
+                        📘 Test 1
+                    </button>
+                    <button data-test="T2" class="test-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                        📗 Test 2
+                    </button>
+                    <button data-test="T3" class="test-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                        📙 Test 3
+                    </button>
+                    <button data-test="T4" class="test-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                        📕 Test 4
+                    </button>
+                </div>
+
+                <!-- Right Tool Buttons: Accent, Flashcards, Mini-Quiz, Print -->
+                <div class="flex flex-wrap items-center gap-2 ml-auto">
+                    <select id="voiceAccent" title="Chọn giọng phát âm" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="en-GB">🇬🇧 UK Accent</option>
+                        <option value="en-US">🇺🇸 US Accent</option>
+                    </select>
+
+                    <button id="openFlashcardBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-all active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        <span>Flashcard</span>
+                    </button>
+
+                    <button id="openQuizBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-all active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Mini-Quiz (10 câu)</span>
+                    </button>
+
+                    <button onclick="window.print()" title="In phiếu học từ vựng" class="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Row 1: Dynamic Passage Filter Buttons for Selected Test -->
+            <div id="passageTabs" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                <!-- Populated dynamically by renderPassageTabs() -->
+            </div>
+
+            <!-- Row 2: Search, IELTS Core Priority Sort, Self-Testing Masks & Status Filters -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                <!-- Search Input -->
+                <div class="md:col-span-4 relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input id="searchInput" type="text" placeholder="Tìm từ tiếng Anh, collocations, nghĩa Việt..." class="w-full pl-9 pr-8 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                    <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">✕</button>
+                </div>
+
+                <!-- Self-Testing & Sorting Controls -->
+                <div class="md:col-span-8 flex flex-wrap items-center gap-2">
+                    <!-- Sort Toggle: Original Order vs IELTS Core Priority -->
+                    <button id="sortPriorityBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition-all">
+                        <span>⭐</span>
+                        <span id="sortPriorityLabel">Thứ tự gốc</span>
+                    </button>
+
+                    <!-- Hide Meaning Self-Test Toggle -->
+                    <button id="toggleHideViBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-700 text-xs font-semibold transition-all">
+                        <span id="hideViIcon">🙈</span>
+                        <span>Che nghĩa khảo bài</span>
+                    </button>
+
+                    <!-- Hide English Self-Test Toggle -->
+                    <button id="toggleHideEnBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-700 text-xs font-semibold transition-all">
+                        <span id="hideEnIcon">🔤</span>
+                        <span>Che từ tiếng Anh</span>
+                    </button>
+
+                    <!-- Status Filter Pills -->
+                    <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 ml-auto">
+                        <button data-status="all" class="status-filter active px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-800 shadow-xs transition-all">
+                            Tất cả
+                        </button>
+                        <button data-status="starred" class="status-filter px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-amber-600 transition-all">
+                            ★ Cần ôn (<span id="countStarred">0</span>)
+                        </button>
+                        <button data-status="mastered" class="status-filter px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-emerald-600 transition-all">
+                            ✓ Đã thuộc (<span id="countMastered">0</span>)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Vocabulary Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- Active Filter & Legend Summary -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-slate-500">
+            <div id="resultSummary">Đang tải từ vựng...</div>
+            <div class="flex items-center gap-4 no-print">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> IELTS Core (Band 7.0+ / Paraphrase / Collocation)</span>
+                <button id="resetProgressBtn" class="text-rose-500 hover:text-rose-700 underline font-medium">Đặt lại tiến độ</button>
+            </div>
+        </div>
+
+        <!-- Cards Container -->
+        <div id="vocabGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-xs">
+            <div class="text-4xl mb-3">🔍</div>
+            <h3 class="font-display text-lg font-bold text-slate-800">Không tìm thấy từ vựng phù hợp</h3>
+            <p class="text-sm text-slate-500 mt-1">Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc Passage/Trạng thái.</p>
+            <button id="resetFiltersBtn" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors">
+                Xóa bộ lọc
+            </button>
+        </div>
+    </main>
+
+    <!-- FLASHCARD PRACTICE MODAL -->
+    <div id="flashcardModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold">Flashcard Mode</span>
+                    <span id="fcCounter" class="font-mono text-xs font-semibold text-slate-500">1 / 1</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="fcShuffleBtn" title="Trộn ngẫu nhiên" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-600">
+                        🔀 Trộn thẻ
+                    </button>
+                    <button id="closeFlashcardBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Flashcard Body -->
+            <div class="p-6 sm:p-8 flex-1 flex flex-col items-center justify-center">
+                <div id="flashcardBox" class="w-full min-h-[270px] rounded-2xl border-2 border-indigo-100 bg-gradient-to-br from-white to-indigo-50/40 p-6 sm:p-8 flex flex-col justify-between cursor-pointer shadow-inner transition-all hover:border-indigo-300 relative select-none">
+
+                    <!-- Top Badges -->
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="fcSectionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700">Test 1 • Passage 1</span>
+                        <span id="fcPriorityBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">IELTS Core ⭐</span>
+                    </div>
+
+                    <!-- Center Card Content -->
+                    <div class="my-6 text-center">
+                        <!-- Front: English -->
+                        <div id="fcFront">
+                            <span id="fcPos" class="inline-block font-mono text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md mb-2">(n)</span>
+                            <h2 id="fcTerm" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">underground railway</h2>
+                            <button id="fcSpeakBtn" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-transform active:scale-95">
+                                <span>🔊 Nghe phát âm (A)</span>
+                            </button>
+                        </div>
+
+                        <!-- Back: Vietnamese + Collocations -->
+                        <div id="fcBack" class="hidden">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-2">Nghĩa tiếng Việt &amp; Collocations</div>
+                            <p id="fcMeaning" class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-relaxed">đường sắt ngầm</p>
+                            <p id="fcCollocationsBack" class="mt-3 text-xs sm:text-sm text-indigo-900 bg-indigo-50/90 p-3 rounded-xl border border-indigo-200/80"></p>
+                        </div>
+                    </div>
+
+                    <!-- Keyboard Shortcut Legend -->
+                    <div class="text-center text-[11px] text-slate-400 font-medium">
+                        Nhấn vào thẻ hoặc <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono">Space</kbd> lật thẻ • <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono">←/→</kbd> chuyển thẻ • <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono">A</kbd> nghe
+                    </div>
+                </div>
+
+                <!-- Navigation & Assessment Buttons -->
+                <div class="w-full mt-6 grid grid-cols-3 gap-3">
+                    <button id="fcPrevBtn" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
+                        ← Thẻ trước
+                    </button>
+                    <button id="fcMarkReviewBtn" class="py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs sm:text-sm font-bold transition-colors">
+                        ★ Cần ôn lại
+                    </button>
+                    <button id="fcMarkMasteredBtn" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">
+                        ✓ Đã thuộc
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINI-QUIZ MODAL (10 MULTIPLE-CHOICE QUESTIONS) -->
+    <div id="quizModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+            <!-- Quiz Header -->
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">Mini-Quiz</span>
+                    <span id="quizProgressText" class="font-mono text-xs font-semibold text-slate-600">Câu 1 / 10</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="quizScoreBadge" class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">Điểm: 0</span>
+                    <button id="closeQuizBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Question Body -->
+            <div id="quizBody" class="p-6 sm:p-7">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="quizPassageTag" class="text-[11px] font-semibold text-slate-500">Test 1 • Passage 1</span>
+                    <button id="quizSpeakBtn" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                        <span>🔊 Nghe phát âm</span>
+                    </button>
+                </div>
+                <h3 id="quizQuestionWord" class="font-display text-2xl font-extrabold text-slate-900 mb-1">astonishing</h3>
+                <p id="quizQuestionHint" class="text-xs text-slate-500 mb-5">Chọn nghĩa tiếng Việt chính xác nhất cho từ/cụm từ trên:</p>
+
+                <!-- 4 Options -->
+                <div id="quizOptions" class="space-y-2.5">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Feedback & Next Button -->
+                <div id="quizFeedback" class="hidden mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <div id="quizFeedbackMsg" class="text-xs sm:text-sm font-semibold"></div>
+                    <button id="quizNextBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">
+                        Câu tiếp theo →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Result Summary Screen -->
+            <div id="quizResultScreen" class="hidden p-8 text-center">
+                <div id="quizResultEmoji" class="text-5xl mb-3">🏆</div>
+                <h3 class="font-display text-2xl font-extrabold text-slate-900">Hoàn thành Mini-Quiz!</h3>
+                <p id="quizResultSummary" class="text-sm text-slate-600 mt-2">Bạn trả lời đúng 8/10 câu.</p>
+                <div class="mt-6 flex justify-center gap-3">
+                    <button id="quizRetryBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs">
+                        🔄 Làm đề mới (10 câu)
+                    </button>
+                    <button id="quizDoneBtn" class="px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold">
+                        Quay lại bảng từ vựng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal (No native confirm/alert) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+            <h3 class="font-display text-lg font-bold text-slate-900">Đặt lại tiến độ của Test này?</h3>
+            <p class="text-sm text-slate-600 mt-2">Tất cả trạng thái "Đã thuộc" và "Cần ôn tập" của Test hiện tại sẽ được xóa sạch.</p>
+            <div class="mt-5 flex justify-end gap-2">
+                <button id="cancelResetBtn" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">Hủy</button>
+                <button id="confirmResetBtn" class="px-4 py-2 rounded-lg bg-rose-600 text-xs font-semibold text-white hover:bg-rose-700">Xác nhận xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p><strong>Cambridge IELTS 17 — Reading Tests 1–4</strong> • Hệ thống từ vựng tương tác 12 bài đọc.</p>
+            <p>Mẹo học: Bật <strong>"Che nghĩa khảo bài"</strong> hoặc làm <strong>Mini-Quiz 10 câu</strong> theo từng Passage để ôn tập hiệu quả.</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * PASSAGE METADATA PER TEST
+         * Dynamically populates Passage filter buttons and labels when switching Tests.
+         */
+        const TEST_PASSAGE_META = {
+            T1: {
+                testTitle: "Reading Test 1",
+                passages: {
+                    P1: { short: "Passage 1", title: "The development of the London underground railway" },
+                    P2: { short: "Passage 2", title: "Stadiums: past, present and future" },
+                    P3: { short: "Passage 3", title: "To catch a king" }
+                }
+            },
+            T2: {
+                testTitle: "Reading Test 2",
+                passages: {
+                    P1: { short: "Passage 1", title: "The Dead Sea Scrolls" },
+                    P2: { short: "Passage 2", title: "A second attempt at domesticating the tomato" },
+                    P3: { short: "Passage 3", title: "Insight or Evolution" }
+                }
+            },
+            T3: {
+                testTitle: "Reading Test 3",
+                passages: {
+                    P1: { short: "Passage 1", title: "The thylacine" },
+                    P2: { short: "Passage 2", title: "Palm oil" },
+                    P3: { short: "Passage 3", title: "Building the Skyline: The Birth and Growth of Manhattan's Skyscrapers" }
+                }
+            },
+            T4: {
+                testTitle: "Reading Test 4",
+                passages: {
+                    P1: { short: "Passage 1", title: "Bats to the rescue" },
+                    P2: { short: "Passage 2", title: "Does education fuel economic growth?" },
+                    P3: { short: "Passage 3", title: "Timur Gareyev - blindfold chess champion" }
+                }
+            }
+        };
+
+        /**
+         * COMPLETE VOCABULARY DATASET ACROSS CAMBRIDGE IELTS 17 READING TESTS 1–4
+         * Fields: id, test, passage, num, term, pos, meaning, collocations, core
+         */
+        const VOCAB_DATA = [
+            // =====================================================================
+            // TEST 1 — PASSAGE 1: The development of the London underground railway (56)
+            // =====================================================================
+            { id: "T1-P1-1", test: "T1", passage: "P1", num: 1, term: "underground railway", pos: "(n)", meaning: "đường sắt ngầm", collocations: "", core: false },
+            { id: "T1-P1-2", test: "T1", passage: "P1", num: 2, term: "astonishing", pos: "(adj)", meaning: "kinh ngạc, bất ngờ", collocations: "", core: true },
+            { id: "T1-P1-3", test: "T1", passage: "P1", num: 3, term: "congested", pos: "(adj)", meaning: "đông nghịt", collocations: "", core: true },
+            { id: "T1-P1-4", test: "T1", passage: "P1", num: 4, term: "expand", pos: "(v)", meaning: "mở rộng", collocations: "= enlarge", core: true },
+            { id: "T1-P1-5", test: "T1", passage: "P1", num: 5, term: "expansion", pos: "(n)", meaning: "sự mở rộng", collocations: "", core: true },
+            { id: "T1-P1-6", test: "T1", passage: "P1", num: 6, term: "consist of", pos: "(v)", meaning: "bao gồm", collocations: "", core: true },
+            { id: "T1-P1-7", test: "T1", passage: "P1", num: 7, term: "overcrowded", pos: "(adj)", meaning: "quá đông đúc → sự quá tải dân số/đông đúc", collocations: "→ overcrowding (n)", core: true },
+            { id: "T1-P1-8", test: "T1", passage: "P1", num: 8, term: "slum", pos: "(n)", meaning: "khu ổ chuột", collocations: "", core: false },
+            { id: "T1-P1-9", test: "T1", passage: "P1", num: 9, term: "nightmare", pos: "(n)", meaning: "cơn ác mộng", collocations: "", core: false },
+            { id: "T1-P1-10", test: "T1", passage: "P1", num: 10, term: "carriage", pos: "(n)", meaning: "xe ngựa / toa hành khách (railway)", collocations: "", core: false },
+            { id: "T1-P1-11", test: "T1", passage: "P1", num: 11, term: "propose", pos: "(v)", meaning: "đề xuất, đề nghị / cầu hôn", collocations: "", core: true },
+            { id: "T1-P1-12", test: "T1", passage: "P1", num: 12, term: "proposal", pos: "(n)", meaning: "lời đề xuất / lời cầu hôn", collocations: "", core: true },
+            { id: "T1-P1-13", test: "T1", passage: "P1", num: 13, term: "resolve", pos: "(v)", meaning: "giải quyết", collocations: "resolve a problem", core: true },
+            { id: "T1-P1-14", test: "T1", passage: "P1", num: 14, term: "amongst", pos: "(prep)", meaning: "giữa, trong số", collocations: "= among", core: false },
+            { id: "T1-P1-15", test: "T1", passage: "P1", num: 15, term: "advocate", pos: "(n)", meaning: "người ủng hộ, biện hộ, bênh vực", collocations: "", core: true },
+            { id: "T1-P1-16", test: "T1", passage: "P1", num: 16, term: "solicitor", pos: "(n)", meaning: "cố vấn pháp luật", collocations: "", core: false },
+            { id: "T1-P1-17", test: "T1", passage: "P1", num: 17, term: "social and economic advantages", pos: "(n)", meaning: "lợi ích về mặt xã hội và kinh tế", collocations: "", core: true },
+            { id: "T1-P1-18", test: "T1", passage: "P1", num: 18, term: "relocate", pos: "(v)", meaning: "chuyển sang một vị trí khác", collocations: "relocate poor workers to suburbs", core: true },
+            { id: "T1-P1-19", test: "T1", passage: "P1", num: 19, term: "relocation", pos: "(n)", meaning: "sự chuyển sang một vị trí khác", collocations: "", core: true },
+            { id: "T1-P1-20", test: "T1", passage: "P1", num: 20, term: "parliament", pos: "(n)", meaning: "nghị viện, quốc hội", collocations: "", core: false },
+            { id: "T1-P1-21", test: "T1", passage: "P1", num: 21, term: "coincide with something", pos: "(v)", meaning: "trùng hợp với cái gì → sự trùng hợp", collocations: "→ coincidence (n)", core: true },
+            { id: "T1-P1-22", test: "T1", passage: "P1", num: 22, term: "reject", pos: "(v)", meaning: "từ chối", collocations: "", core: true },
+            { id: "T1-P1-23", test: "T1", passage: "P1", num: 23, term: "rejection", pos: "(n)", meaning: "sự từ chối", collocations: "", core: true },
+            { id: "T1-P1-24", test: "T1", passage: "P1", num: 24, term: "merge", pos: "(v)", meaning: "sáp nhập", collocations: "", core: true },
+            { id: "T1-P1-25", test: "T1", passage: "P1", num: 25, term: "construct", pos: "(v)", meaning: "xây dựng", collocations: "", core: true },
+            { id: "T1-P1-26", test: "T1", passage: "P1", num: 26, term: "construction", pos: "(n)", meaning: "sự xây dựng", collocations: "", core: true },
+            { id: "T1-P1-27", test: "T1", passage: "P1", num: 27, term: "have difficulty Ving", pos: "(v)", meaning: "gặp khó khăn trong việc gì", collocations: "", core: true },
+            { id: "T1-P1-28", test: "T1", passage: "P1", num: 28, term: "raise funding for something", pos: "(phr)", meaning: "gây quỹ cho việc gì", collocations: "", core: true },
+            { id: "T1-P1-29", test: "T1", passage: "P1", num: 29, term: "radical", pos: "(adj)", meaning: "triệt để, quyết liệt", collocations: "", core: true },
+            { id: "T1-P1-30", test: "T1", passage: "P1", num: 30, term: "the press", pos: "(n)", meaning: "báo chí", collocations: "", core: false },
+            { id: "T1-P1-31", test: "T1", passage: "P1", num: 31, term: "objector", pos: "(n)", meaning: "người phản đối, chống đối", collocations: "", core: false },
+            { id: "T1-P1-32", test: "T1", passage: "P1", num: 32, term: "collapse", pos: "(v)", meaning: "sụp đổ", collocations: "", core: true },
+            { id: "T1-P1-33", test: "T1", passage: "P1", num: 33, term: "emission", pos: "(n)", meaning: "sự thải ra", collocations: "", core: true },
+            { id: "T1-P1-34", test: "T1", passage: "P1", num: 34, term: "persist", pos: "(v)", meaning: "bền bỉ theo đuổi, khăng khăng", collocations: "", core: true },
+            { id: "T1-P1-35", test: "T1", passage: "P1", num: 35, term: "partner", pos: "(n)", meaning: "cộng sự, người cộng tác", collocations: "", core: false },
+            { id: "T1-P1-36", test: "T1", passage: "P1", num: 36, term: "eventually", pos: "(adv)", meaning: "cuối cùng", collocations: "= finally", core: true },
+            { id: "T1-P1-37", test: "T1", passage: "P1", num: 37, term: "beneath", pos: "(prep)", meaning: "ở dưới", collocations: "", core: false },
+            { id: "T1-P1-38", test: "T1", passage: "P1", num: 38, term: "demolish", pos: "(v)", meaning: "phá huỷ, đánh đổ", collocations: "", core: true },
+            { id: "T1-P1-39", test: "T1", passage: "P1", num: 39, term: "expense", pos: "(n)", meaning: "sự chi tiêu, chi phí", collocations: "", core: true },
+            { id: "T1-P1-40", test: "T1", passage: "P1", num: 40, term: "minimize", pos: "(v)", meaning: "tối thiểu hoá", collocations: "", core: true },
+            { id: "T1-P1-41", test: "T1", passage: "P1", num: 41, term: "temporarily", pos: "(adv)", meaning: "tạm thời", collocations: "", core: true },
+            { id: "T1-P1-42", test: "T1", passage: "P1", num: 42, term: "soil", pos: "(n)", meaning: "đất trồng / chất bẩn, vết bẩn", collocations: "", core: false },
+            { id: "T1-P1-43", test: "T1", passage: "P1", num: 43, term: "arch", pos: "(n)", meaning: "hình vòng cung / vòm", collocations: "", core: false },
+            { id: "T1-P1-44", test: "T1", passage: "P1", num: 44, term: "extension", pos: "(n)", meaning: "sự kéo dài, mở rộng", collocations: "", core: true },
+            { id: "T1-P1-45", test: "T1", passage: "P1", num: 45, term: "authorize", pos: "(v)", meaning: "cho quyền, uỷ quyền, cho phép", collocations: "", core: true },
+            { id: "T1-P1-46", test: "T1", passage: "P1", num: 46, term: "locomotive", pos: "(n)", meaning: "đầu máy xe lửa", collocations: "", core: false },
+            { id: "T1-P1-47", test: "T1", passage: "P1", num: 47, term: "condense", pos: "(v)", meaning: "làm đặc lại, hoá đặc", collocations: "", core: false },
+            { id: "T1-P1-48", test: "T1", passage: "P1", num: 48, term: "ventilation", pos: "(n)", meaning: "sự thông gió, thông hơi", collocations: "", core: false },
+            { id: "T1-P1-49", test: "T1", passage: "P1", num: 49, term: "shaft", pos: "(n)", meaning: "đối xử bất công / hầm, lò", collocations: "", core: false },
+            { id: "T1-P1-50", test: "T1", passage: "P1", num: 50, term: "ventilation shaft", pos: "(n)", meaning: "hầm thông gió", collocations: "", core: false },
+            { id: "T1-P1-51", test: "T1", passage: "P1", num: 51, term: "circuit", pos: "(n)", meaning: "sự vòng quanh", collocations: "", core: false },
+            { id: "T1-P1-52", test: "T1", passage: "P1", num: 52, term: "alternative", pos: "(n)", meaning: "phương án thay thế", collocations: "", core: true },
+            { id: "T1-P1-53", test: "T1", passage: "P1", num: 53, term: "confined", pos: "(adj)", meaning: "giới hạn, hạn chế, tù túng → sự giam giữ, hạn chế", collocations: "→ confinement (n)", core: true },
+            { id: "T1-P1-54", test: "T1", passage: "P1", num: 54, term: "reliable >< unreliable", pos: "(adj)", meaning: "đáng tin cậy, chính xác >< không đáng tin cậy, chính xác", collocations: "", core: true },
+            { id: "T1-P1-55", test: "T1", passage: "P1", num: 55, term: "a means of something", pos: "(phr)", meaning: "cách để làm gì", collocations: "", core: true },
+            { id: "T1-P1-56", test: "T1", passage: "P1", num: 56, term: "article", pos: "(n)", meaning: "bài báo", collocations: "", core: false },
+
+            // =====================================================================
+            // TEST 1 — PASSAGE 2: Stadiums: past, present and future (63)
+            // =====================================================================
+            { id: "T1-P2-1", test: "T1", passage: "P2", num: 1, term: "vast", pos: "(adj)", meaning: "rộng lớn", collocations: "a vast amount/number of something", core: true },
+            { id: "T1-P2-2", test: "T1", passage: "P2", num: 2, term: "sporting event", pos: "(n)", meaning: "sự kiện thể thao", collocations: "", core: false },
+            { id: "T1-P2-3", test: "T1", passage: "P2", num: 3, term: "medieval", pos: "(adj)", meaning: "cổ xưa, thuộc về thời trung cổ", collocations: "middle ages", core: false },
+            { id: "T1-P2-4", test: "T1", passage: "P2", num: 4, term: "cathedral", pos: "(n)", meaning: "thánh đường, nhà thờ lớn", collocations: "", core: false },
+            { id: "T1-P2-5", test: "T1", passage: "P2", num: 5, term: "dominate", pos: "(v)", meaning: "vượt trội, chiếm ưu thế hơn → sự thống trị → chiếm ưu thế", collocations: "→ domination (n) → dominant (adj)", core: true },
+            { id: "T1-P2-6", test: "T1", passage: "P2", num: 6, term: "skepticism", pos: "(n)", meaning: "chủ nghĩa hoặc thái độ hoài nghi, ngờ vực", collocations: "", core: true },
+            { id: "T1-P2-7", test: "T1", passage: "P2", num: 7, term: "soar", pos: "(v)", meaning: "tăng mạnh", collocations: "= increase rapidly", core: true },
+            { id: "T1-P2-8", test: "T1", passage: "P2", num: 8, term: "fall into disuse / disrepair", pos: "(v)", meaning: "không còn được sử dụng, hư nát", collocations: "", core: true },
+            { id: "T1-P2-9", test: "T1", passage: "P2", num: 9, term: "drive", pos: "(v)", meaning: "khiến cho, làm cho", collocations: "drive someone crazy", core: false },
+            { id: "T1-P2-10", test: "T1", passage: "P2", num: 10, term: "adapt", pos: "(v)", meaning: "thích nghi", collocations: "", core: true },
+            { id: "T1-P2-11", test: "T1", passage: "P2", num: 11, term: "mono-functional", pos: "(adj)", meaning: "có duy nhất 1 chức năng", collocations: "", core: false },
+            { id: "T1-P2-12", test: "T1", passage: "P2", num: 12, term: "emblematic", pos: "(adj)", meaning: "tượng trưng, điển hình", collocations: "", core: true },
+            { id: "T1-P2-13", test: "T1", passage: "P2", num: 13, term: "modernization", pos: "(n)", meaning: "hiện đại hoá", collocations: "", core: true },
+            { id: "T1-P2-14", test: "T1", passage: "P2", num: 14, term: "amphitheatre", pos: "(n)", meaning: "nhà hát có hình vòng tròn, giảng đường", collocations: "", core: false },
+            { id: "T1-P2-15", test: "T1", passage: "P2", num: 15, term: "capacity", pos: "(n)", meaning: "sức chứa", collocations: "", core: true },
+            { id: "T1-P2-16", test: "T1", passage: "P2", num: 16, term: "versatile", pos: "(adj)", meaning: "toàn diện, nhiều mặt / đa năng", collocations: "", core: true },
+            { id: "T1-P2-17", test: "T1", passage: "P2", num: 17, term: "fortress", pos: "(n)", meaning: "pháo đài", collocations: "", core: false },
+            { id: "T1-P2-18", test: "T1", passage: "P2", num: 18, term: "conservation", pos: "(n)", meaning: "sự bảo tồn, giữ gìn", collocations: "", core: true },
+            { id: "T1-P2-19", test: "T1", passage: "P2", num: 19, term: "bullfight", pos: "(n)", meaning: "trận đấu bò", collocations: "", core: false },
+            { id: "T1-P2-20", test: "T1", passage: "P2", num: 20, term: "spectacle", pos: "(n)", meaning: "quang cảnh, cảnh tượng / sự trình diễn, biểu diễn", collocations: "", core: true },
+            { id: "T1-P2-21", test: "T1", passage: "P2", num: 21, term: "impose + on/upon", pos: "(v)", meaning: "đánh (thuế) lên cái gì, áp đặt", collocations: "impose tax on something", core: true },
+            { id: "T1-P2-22", test: "T1", passage: "P2", num: 22, term: "arena", pos: "(n)", meaning: "trường đấu, vũ đài", collocations: "", core: false },
+            { id: "T1-P2-23", test: "T1", passage: "P2", num: 23, term: "prime", pos: "(adj)", meaning: "đầu tiên, sơ khai / quan trọng, hàng đầu / ưu tú, tiêu biểu", collocations: "", core: true },
+            { id: "T1-P2-24", test: "T1", passage: "P2", num: 24, term: "outstanding", pos: "(adj)", meaning: "nổi bật", collocations: "", core: true },
+            { id: "T1-P2-25", test: "T1", passage: "P2", num: 25, term: "acoustics", pos: "(n)", meaning: "độ vang của âm thanh", collocations: "", core: false },
+            { id: "T1-P2-26", test: "T1", passage: "P2", num: 26, term: "absorb", pos: "(v)", meaning: "hấp thu, thẩm thấu", collocations: "", core: true },
+            { id: "T1-P2-27", test: "T1", passage: "P2", num: 27, term: "evolve", pos: "(v)", meaning: "tiến triển, phát triển, tiến hoá", collocations: "", core: true },
+            { id: "T1-P2-28", test: "T1", passage: "P2", num: 28, term: "depot", pos: "(n)", meaning: "kho chứa, kho hàng", collocations: "", core: false },
+            { id: "T1-P2-29", test: "T1", passage: "P2", num: 29, term: "embed", pos: "(v)", meaning: "ấn vào, ghi vào (trí nhớ) / ôm lấy, bao lấy", collocations: "", core: true },
+            { id: "T1-P2-30", test: "T1", passage: "P2", num: 30, term: "residence", pos: "(n)", meaning: "khu dân cư", collocations: "= residential area", core: true },
+            { id: "T1-P2-31", test: "T1", passage: "P2", num: 31, term: "public square", pos: "(n)", meaning: "quảng trường công cộng", collocations: "", core: false },
+            { id: "T1-P2-32", test: "T1", passage: "P2", num: 32, term: "flexibility", pos: "(n)", meaning: "độ linh hoạt", collocations: "", core: true },
+            { id: "T1-P2-33", test: "T1", passage: "P2", num: 33, term: "reinforce", pos: "(v)", meaning: "củng cố, tăng cường, làm vững chắc", collocations: "", core: true },
+            { id: "T1-P2-34", test: "T1", passage: "P2", num: 34, term: "steel", pos: "(n)", meaning: "thép", collocations: "", core: false },
+            { id: "T1-P2-35", test: "T1", passage: "P2", num: 35, term: "accessible", pos: "(adj)", meaning: "dễ dàng tiếp cận", collocations: "", core: true },
+            { id: "T1-P2-36", test: "T1", passage: "P2", num: 36, term: "scope", pos: "(n)", meaning: "phạm vi, tầm nhìn (kiến thức) / cơ hội", collocations: "", core: true },
+            { id: "T1-P2-37", test: "T1", passage: "P2", num: 37, term: "strategy", pos: "(n)", meaning: "chiến lược", collocations: "", core: true },
+            { id: "T1-P2-38", test: "T1", passage: "P2", num: 38, term: "power plant", pos: "(n)", meaning: "trạm phát điện", collocations: "", core: false },
+            { id: "T1-P2-39", test: "T1", passage: "P2", num: 39, term: "a growing trend for something", pos: "(n)", meaning: "một xu hướng ngày càng tăng đối với điều gì", collocations: "", core: true },
+            { id: "T1-P2-40", test: "T1", passage: "P2", num: 40, term: "be equipped with", pos: "(phr)", meaning: "được trang bị với", collocations: "", core: true },
+            { id: "T1-P2-41", test: "T1", passage: "P2", num: 41, term: "outlet", pos: "(n)", meaning: "cửa hàng", collocations: "= shop", core: false },
+            { id: "T1-P2-42", test: "T1", passage: "P2", num: 42, term: "compactness", pos: "(n)", meaning: "sự chắc nịch, rắn chắc", collocations: "", core: false },
+            { id: "T1-P2-43", test: "T1", passage: "P2", num: 43, term: "compact", pos: "(adj)", meaning: "chắc nịch, rắn chắc", collocations: "", core: true },
+            { id: "T1-P2-44", test: "T1", passage: "P2", num: 44, term: "multifunctional", pos: "(adj)", meaning: "đa chức năng", collocations: "", core: true },
+            { id: "T1-P2-45", test: "T1", passage: "P2", num: 45, term: "multifunctionality", pos: "(n)", meaning: "sự đa chức năng", collocations: "", core: false },
+            { id: "T1-P2-46", test: "T1", passage: "P2", num: 46, term: "make (efficient) use of something", pos: "(phr)", meaning: "tận dụng cái gì hiệu quả", collocations: "", core: true },
+            { id: "T1-P2-47", test: "T1", passage: "P2", num: 47, term: "cater", pos: "(v)", meaning: "cung cấp thức ăn, giải trí", collocations: "", core: true },
+            { id: "T1-P2-48", test: "T1", passage: "P2", num: 48, term: "blueprint", pos: "(v,n)", meaning: "thiết kế, lên kế hoạch", collocations: "", core: true },
+            { id: "T1-P2-49", test: "T1", passage: "P2", num: 49, term: "overcome", pos: "(v)", meaning: "vượt qua", collocations: "overcome difficulties", core: true },
+            { id: "T1-P2-50", test: "T1", passage: "P2", num: 50, term: "integrate", pos: "(v)", meaning: "tích hợp, hoà nhập, hội nhập", collocations: "", core: true },
+            { id: "T1-P2-51", test: "T1", passage: "P2", num: 51, term: "interconnected", pos: "(adj)", meaning: "có mối liên hệ với nhau", collocations: "", core: true },
+            { id: "T1-P2-52", test: "T1", passage: "P2", num: 52, term: "grid", pos: "(n)", meaning: "lưới, hệ thống đường dây", collocations: "", core: false },
+            { id: "T1-P2-53", test: "T1", passage: "P2", num: 53, term: "digital communication technology", pos: "(n)", meaning: "công nghệ giao tiếp kỹ thuật số", collocations: "", core: false },
+            { id: "T1-P2-54", test: "T1", passage: "P2", num: 54, term: "detect", pos: "(v)", meaning: "dò ra, phát hiện ra", collocations: "", core: true },
+            { id: "T1-P2-55", test: "T1", passage: "P2", num: 55, term: "significant energy loss", pos: "(n)", meaning: "mất nguồn năng lượng đáng kể", collocations: "", core: true },
+            { id: "T1-P2-56", test: "T1", passage: "P2", num: 56, term: "canopy", pos: "(n)", meaning: "vòm, mái che", collocations: "", core: false },
+            { id: "T1-P2-57", test: "T1", passage: "P2", num: 57, term: "photovoltaic panel", pos: "(n)", meaning: "tấm quang điện", collocations: "", core: false },
+            { id: "T1-P2-58", test: "T1", passage: "P2", num: 58, term: "military", pos: "(adj)", meaning: "quân đội, quân sự", collocations: "the military", core: false },
+            { id: "T1-P2-59", test: "T1", passage: "P2", num: 59, term: "multiple", pos: "(adj)", meaning: "nhiều", collocations: "= numerous = various", core: true },
+            { id: "T1-P2-60", test: "T1", passage: "P2", num: 60, term: "sustainable", pos: "(adj)", meaning: "bền vững", collocations: "sustainable development", core: true },
+            { id: "T1-P2-61", test: "T1", passage: "P2", num: 61, term: "facilitate", pos: "(v)", meaning: "tạo điều kiện thuận lợi", collocations: "", core: true },
+            { id: "T1-P2-62", test: "T1", passage: "P2", num: 62, term: "amenity", pos: "(n)", meaning: "tiện nghi, tiện ích", collocations: "= facility", core: true },
+            { id: "T1-P2-63", test: "T1", passage: "P2", num: 63, term: "durable", pos: "(adj)", meaning: "bền, lâu bền", collocations: "", core: true },
+
+            // =====================================================================
+            // TEST 1 — PASSAGE 3: To catch a king (76)
+            // =====================================================================
+            { id: "T1-P3-1", test: "T1", passage: "P3", num: 1, term: "resounding", pos: "(adj)", meaning: "vang dội, nổi danh, lừng lẫy", collocations: "", core: true },
+            { id: "T1-P3-2", test: "T1", passage: "P3", num: 2, term: "defeat", pos: "(n) / (v)", meaning: "(n) sự thất bại, sự thua trận, chiến thắng / (v) đánh bại, đánh thắng >< sự chiến thắng", collocations: "", core: true },
+            { id: "T1-P3-3", test: "T1", passage: "P3", num: 3, term: "execute", pos: "(v)", meaning: "thi hành, thể hiện / hành hình, xử tử", collocations: "", core: true },
+            { id: "T1-P3-4", test: "T1", passage: "P3", num: 4, term: "execution", pos: "(n)", meaning: "sự thi hành, thể hiện / hành hình, xử tử", collocations: "", core: true },
+            { id: "T1-P3-5", test: "T1", passage: "P3", num: 5, term: "parliamentarians", pos: "(n)", meaning: "nghị sĩ", collocations: "", core: false },
+            { id: "T1-P3-6", test: "T1", passage: "P3", num: 6, term: "sacrifice", pos: "(v)", meaning: "hi sinh", collocations: "", core: true },
+            { id: "T1-P3-7", test: "T1", passage: "P3", num: 7, term: "principle", pos: "(n)", meaning: "quy tắc, nguyên tắc / nguồn gốc, yếu tố cơ bản", collocations: "", core: true },
+            { id: "T1-P3-8", test: "T1", passage: "P3", num: 8, term: "thereby", pos: "(connectives)", meaning: "do đó, theo cách đó", collocations: "", core: true },
+            { id: "T1-P3-9", test: "T1", passage: "P3", num: 9, term: "religion", pos: "(n)", meaning: "tôn giáo", collocations: "", core: false },
+            { id: "T1-P3-10", test: "T1", passage: "P3", num: 10, term: "crown", pos: "(v,n)", meaning: "vương miện, vòng hoa / đội vương miện, ban thưởng", collocations: "", core: false },
+            { id: "T1-P3-11", test: "T1", passage: "P3", num: 11, term: "prompt", pos: "(v)", meaning: "thúc đẩy, thúc", collocations: "", core: true },
+            { id: "T1-P3-12", test: "T1", passage: "P3", num: 12, term: "invade", pos: "(v)", meaning: "xâm lược, xâm chiếm", collocations: "", core: true },
+            { id: "T1-P3-13", test: "T1", passage: "P3", num: 13, term: "invader", pos: "(n)", meaning: "kẻ xâm lược", collocations: "", core: false },
+            { id: "T1-P3-14", test: "T1", passage: "P3", num: 14, term: "invasion", pos: "(n)", meaning: "sự xâm lược", collocations: "", core: true },
+            { id: "T1-P3-15", test: "T1", passage: "P3", num: 15, term: "strike", pos: "(v,n)", meaning: "(sự) đánh đập, tấn công, hạ cờ đầu hàng / cuộc đình công…", collocations: "", core: false },
+            { id: "T1-P3-16", test: "T1", passage: "P3", num: 16, term: "comprehensively", pos: "(adv)", meaning: "hoàn toàn, toàn diện", collocations: "", core: true },
+            { id: "T1-P3-17", test: "T1", passage: "P3", num: 17, term: "meadow", pos: "(n)", meaning: "đồng cỏ, bãi cỏ", collocations: "", core: false },
+            { id: "T1-P3-18", test: "T1", passage: "P3", num: 18, term: "manhunt", pos: "(n)", meaning: "sự săn lùng của kẻ phạm tội", collocations: "", core: false },
+            { id: "T1-P3-19", test: "T1", passage: "P3", num: 19, term: "capture", pos: "(v,n)", meaning: "(sự) bắt giữ, nắm bắt", collocations: "", core: true },
+            { id: "T1-P3-20", test: "T1", passage: "P3", num: 20, term: "a huge sum", pos: "(n)", meaning: "một khoản tiền lớn", collocations: "", core: true },
+            { id: "T1-P3-21", test: "T1", passage: "P3", num: 21, term: "heart-pounding", pos: "(adj)", meaning: "tim đập nhanh, đập thình thịch", collocations: "", core: false },
+            { id: "T1-P3-22", test: "T1", passage: "P3", num: 22, term: "escape", pos: "(v,n)", meaning: "(sự) trốn thoát, tẩu thoát", collocations: "", core: false },
+            { id: "T1-P3-23", test: "T1", passage: "P3", num: 23, term: "refugee", pos: "(n)", meaning: "người tị nạn", collocations: "", core: false },
+            { id: "T1-P3-24", test: "T1", passage: "P3", num: 24, term: "penniless", pos: "(adj)", meaning: "không đồng xu dính túi, nghèo xơ xác", collocations: "", core: false },
+            { id: "T1-P3-25", test: "T1", passage: "P3", num: 25, term: "wander", pos: "(v)", meaning: "đi thơ thẩn, lang thang / nghĩ lan mang, nghĩ vơ vẩn", collocations: "", core: false },
+            { id: "T1-P3-26", test: "T1", passage: "P3", num: 26, term: "restoration", pos: "(n)", meaning: "sự phục hồi, khôi phục, việc trùng tu, phục chế", collocations: "", core: true },
+            { id: "T1-P3-27", test: "T1", passage: "P3", num: 27, term: "diarist", pos: "(n)", meaning: "người ghi, giữ nhật ký", collocations: "", core: false },
+            { id: "T1-P3-28", test: "T1", passage: "P3", num: 28, term: "intention", pos: "(n)", meaning: "dự định", collocations: "", core: true },
+            { id: "T1-P3-29", test: "T1", passage: "P3", num: 29, term: "extraordinary", pos: "(adj)", meaning: "lạ thường, đặc biệt", collocations: "", core: true },
+            { id: "T1-P3-30", test: "T1", passage: "P3", num: 30, term: "recollect", pos: "(v)", meaning: "nhớ lại, hồi tưởng, nhớ ra, nhận ra", collocations: "", core: true },
+            { id: "T1-P3-31", test: "T1", passage: "P3", num: 31, term: "recollection", pos: "(n)", meaning: "sự nhớ lại, hồi tưởng, nhớ ra, nhận ra", collocations: "", core: true },
+            { id: "T1-P3-32", test: "T1", passage: "P3", num: 32, term: "fugitive", pos: "(n)", meaning: "trốn tránh, lánh nạn / nhất thời", collocations: "", core: false },
+            { id: "T1-P3-33", test: "T1", passage: "P3", num: 33, term: "settle down", pos: "(v)", meaning: "ổn định, an cư lạc nghiệp", collocations: "", core: false },
+            { id: "T1-P3-34", test: "T1", passage: "P3", num: 34, term: "commence", pos: "(v)", meaning: "bắt đầu", collocations: "= start = begin", core: true },
+            { id: "T1-P3-35", test: "T1", passage: "P3", num: 35, term: "recovery", pos: "(n)", meaning: "sự hồi phục, bình phục khỏi căn bệnh", collocations: "", core: true },
+            { id: "T1-P3-36", test: "T1", passage: "P3", num: 36, term: "narrative", pos: "(n)", meaning: "bài tường thuật", collocations: "", core: true },
+            { id: "T1-P3-37", test: "T1", passage: "P3", num: 37, term: "shear", pos: "(n)", meaning: "cây kéo lớn (để cắt xén lông cừu) / biến dạng", collocations: "", core: false },
+            { id: "T1-P3-38", test: "T1", passage: "P3", num: 38, term: "pale skin", pos: "(n)", meaning: "da nhợt nhạt", collocations: "", core: false },
+            { id: "T1-P3-39", test: "T1", passage: "P3", num: 39, term: "scour", pos: "(v,n)", meaning: "(sự) cọ rửa, rửa sạch", collocations: "", core: false },
+            { id: "T1-P3-40", test: "T1", passage: "P3", num: 40, term: "tension", pos: "(n)", meaning: "tình trạng căng thẳng", collocations: "", core: true },
+            { id: "T1-P3-41", test: "T1", passage: "P3", num: 41, term: "disguise", pos: "(v)", meaning: "cải trang", collocations: "", core: true },
+            { id: "T1-P3-42", test: "T1", passage: "P3", num: 42, term: "refusal", pos: "(n)", meaning: "sự từ chối, khước từ", collocations: "", core: true },
+            { id: "T1-P3-43", test: "T1", passage: "P3", num: 43, term: "preposterous", pos: "(adj)", meaning: "ngớ ngẩn / trái với lý lẽ thường, phi lý", collocations: "", core: true },
+            { id: "T1-P3-44", test: "T1", passage: "P3", num: 44, term: "humor", pos: "(n)", meaning: "khiếu hài hước", collocations: "", core: false },
+            { id: "T1-P3-45", test: "T1", passage: "P3", num: 45, term: "dignity", pos: "(n)", meaning: "chân giá trị, phẩm giá, lòng tự trọng", collocations: "", core: true },
+            { id: "T1-P3-46", test: "T1", passage: "P3", num: 46, term: "appalled", pos: "(adj)", meaning: "kinh hoàng, hoảng sợ", collocations: "", core: true },
+            { id: "T1-P3-47", test: "T1", passage: "P3", num: 47, term: "foreign", pos: "(adj)", meaning: "thuộc về nước ngoài", collocations: "= overseas", core: false },
+            { id: "T1-P3-48", test: "T1", passage: "P3", num: 48, term: "eye-rolling", pos: "(n)", meaning: "đảo mắt", collocations: "", core: false },
+            { id: "T1-P3-49", test: "T1", passage: "P3", num: 49, term: "courtier", pos: "(n)", meaning: "cận thần, người phụ tá của vua ở triều đình", collocations: "", core: false },
+            { id: "T1-P3-50", test: "T1", passage: "P3", num: 50, term: "initiative", pos: "(n)", meaning: "sự khởi đầu, sáng kiến", collocations: "", core: true },
+            { id: "T1-P3-51", test: "T1", passage: "P3", num: 51, term: "memorialize", pos: "(v)", meaning: "kỷ niệm", collocations: "", core: false },
+            { id: "T1-P3-52", test: "T1", passage: "P3", num: 52, term: "chivalry", pos: "(n)", meaning: "phong cách hiệp sĩ, tinh thần thượng võ", collocations: "", core: false },
+            { id: "T1-P3-53", test: "T1", passage: "P3", num: 53, term: "squadron", pos: "(n)", meaning: "đội tàu chiến", collocations: "", core: false },
+            { id: "T1-P3-54", test: "T1", passage: "P3", num: 54, term: "enthusiastic", pos: "(adj)", meaning: "nhiệt huyết, hăng say", collocations: "", core: true },
+            { id: "T1-P3-55", test: "T1", passage: "P3", num: 55, term: "enthusiastically", pos: "(adv)", meaning: "một cách nhiệt huyết, hăng say", collocations: "", core: false },
+            { id: "T1-P3-56", test: "T1", passage: "P3", num: 56, term: "tantalizing", pos: "(adj)", meaning: "giày vò, trêu ngươi", collocations: "", core: false },
+            { id: "T1-P3-57", test: "T1", passage: "P3", num: 57, term: "assume", pos: "(v)", meaning: "cho rằng, giả định", collocations: "", core: true },
+            { id: "T1-P3-58", test: "T1", passage: "P3", num: 58, term: "assumption", pos: "(n)", meaning: "nhận định", collocations: "", core: true },
+            { id: "T1-P3-59", test: "T1", passage: "P3", num: 59, term: "wit", pos: "(n)", meaning: "sự hóm hỉnh, dí dỏm", collocations: "", core: false },
+            { id: "T1-P3-60", test: "T1", passage: "P3", num: 60, term: "charm", pos: "(n)", meaning: "sức mê hoặc, sức quyến rũ", collocations: "", core: false },
+            { id: "T1-P3-61", test: "T1", passage: "P3", num: 61, term: "trickery", pos: "(n)", meaning: "sự lừa đảo, bịp bợm", collocations: "", core: false },
+            { id: "T1-P3-62", test: "T1", passage: "P3", num: 62, term: "subterfuge", pos: "(n)", meaning: "sự lẩn tránh, luận điệu lẩn tránh", collocations: "", core: false },
+            { id: "T1-P3-63", test: "T1", passage: "P3", num: 63, term: "depiction", pos: "(n)", meaning: "sự miêu tả", collocations: "", core: true },
+            { id: "T1-P3-64", test: "T1", passage: "P3", num: 64, term: "monarch", pos: "(n)", meaning: "vua, quốc vương", collocations: "", core: false },
+            { id: "T1-P3-65", test: "T1", passage: "P3", num: 65, term: "monarchy", pos: "(n)", meaning: "nền quân chủ, chế độ quân chủ", collocations: "", core: false },
+            { id: "T1-P3-66", test: "T1", passage: "P3", num: 66, term: "justice", pos: "(n)", meaning: "sự công bằng, công lý", collocations: "", core: true },
+            { id: "T1-P3-67", test: "T1", passage: "P3", num: 67, term: "complexity", pos: "(n)", meaning: "sự phức tạp", collocations: "", core: true },
+            { id: "T1-P3-68", test: "T1", passage: "P3", num: 68, term: "conspiracy", pos: "(n)", meaning: "âm mưu", collocations: "", core: true },
+            { id: "T1-P3-69", test: "T1", passage: "P3", num: 69, term: "debate", pos: "(n)", meaning: "cuộc tranh luận", collocations: "", core: true },
+            { id: "T1-P3-70", test: "T1", passage: "P3", num: 70, term: "reward", pos: "(n)", meaning: "phần thưởng, sự thưởng", collocations: "", core: false },
+            { id: "T1-P3-71", test: "T1", passage: "P3", num: 71, term: "alliance", pos: "(n)", meaning: "sự liên minh, khối liên minh", collocations: "", core: true },
+            { id: "T1-P3-72", test: "T1", passage: "P3", num: 72, term: "conviction", pos: "(n)", meaning: "người bị kết án tù / sự kết án / sức thuyết phục", collocations: "", core: true },
+            { id: "T1-P3-73", test: "T1", passage: "P3", num: 73, term: "trustworthy", pos: "(adj)", meaning: "đáng tin cậy", collocations: "", core: true },
+            { id: "T1-P3-74", test: "T1", passage: "P3", num: 74, term: "opponent", pos: "(adj, n)", meaning: "phản đối, chống lại, kẻ thù", collocations: "", core: true },
+            { id: "T1-P3-75", test: "T1", passage: "P3", num: 75, term: "oppose", pos: "(v)", meaning: "phản đối, chống đối", collocations: "as opposed to = rather than", core: true },
+            { id: "T1-P3-76", test: "T1", passage: "P3", num: 76, term: "overlook", pos: "(v)", meaning: "giám sát kỹ, xem xét / không nhìn thấy, chú ý tới / bỏ qua", collocations: "", core: true },
+
+            // =====================================================================
+            // TEST 2 — PASSAGE 1: The Dead Sea Scrolls (39)
+            // =====================================================================
+            { id: "T2-P1-1", test: "T2", passage: "P1", num: 1, term: "scroll", pos: "(v)", meaning: "cuộn (trên màn hình/một vật thể cuộn lại)", collocations: "", core: false },
+            { id: "T2-P1-2", test: "T2", passage: "P1", num: 2, term: "scroll", pos: "(n)", meaning: "cuộn giấy/cuộn da (dùng để viết chữ, tài liệu cổ)", collocations: "", core: false },
+            { id: "T2-P1-3", test: "T2", passage: "P1", num: 3, term: "tend goats and sheep", pos: "(v)", meaning: "chăm sóc dê và cừu / chăn dê và cừu", collocations: "", core: false },
+            { id: "T2-P1-4", test: "T2", passage: "P1", num: 4, term: "an ancient settlement", pos: "(n)", meaning: "khu định cư cổ đại", collocations: "", core: true },
+            { id: "T2-P1-5", test: "T2", passage: "P1", num: 5, term: "shepherd", pos: "(n)", meaning: "người chăn cừu", collocations: "", core: false },
+            { id: "T2-P1-6", test: "T2", passage: "P1", num: 6, term: "toss", pos: "(v)", meaning: "ném nhẹ / quăng / đánh tung", collocations: "", core: false },
+            { id: "T2-P1-7", test: "T2", passage: "P1", num: 7, term: "shattering sound", pos: "(n)", meaning: "âm thanh vỡ toang / tiếng vỡ", collocations: "", core: false },
+            { id: "T2-P1-8", test: "T2", passage: "P1", num: 8, term: "companion", pos: "(n)", meaning: "bạn đồng hành / người đi cùng", collocations: "", core: false },
+            { id: "T2-P1-9", test: "T2", passage: "P1", num: 9, term: "stumble → stumble upon", pos: "(v → phrv)", meaning: "vấp / ngã / vấp phải → tình cờ gặp", collocations: "", core: true },
+            { id: "T2-P1-10", test: "T2", passage: "P1", num: 10, term: "antique", pos: "(n)", meaning: "đồ cổ / vật cổ có giá trị", collocations: "", core: false },
+            { id: "T2-P1-11", test: "T2", passage: "P1", num: 11, term: "dealer", pos: "(n)", meaning: "người buôn bán / người giao dịch (thường là đồ cổ/nghệ thuật)", collocations: "", core: false },
+            { id: "T2-P1-12", test: "T2", passage: "P1", num: 12, term: "archaeologist", pos: "(n)", meaning: "nhà khảo cổ học", collocations: "", core: false },
+            { id: "T2-P1-13", test: "T2", passage: "P1", num: 13, term: "unearth", pos: "(v)", meaning: "khai quật / phát hiện ra (cái gì bị chôn vùi/ẩn giấu)", collocations: "", core: true },
+            { id: "T2-P1-14", test: "T2", passage: "P1", num: 14, term: "manuscript", pos: "(n)", meaning: "bản thảo / bản viết tay cổ", collocations: "", core: false },
+            { id: "T2-P1-15", test: "T2", passage: "P1", num: 15, term: "a subject of scholarly debate", pos: "(n)", meaning: "chủ đề được giới học thuật tranh luận", collocations: "", core: true },
+            { id: "T2-P1-16", test: "T2", passage: "P1", num: 16, term: "prevailing", pos: "(adj)", meaning: "phổ biến / thịnh hành / chiếm ưu thế", collocations: "", core: true },
+            { id: "T2-P1-17", test: "T2", passage: "P1", num: 17, term: "Roman troops", pos: "(n)", meaning: "quân đội La Mã", collocations: "", core: false },
+            { id: "T2-P1-18", test: "T2", passage: "P1", num: 18, term: "sect", pos: "(n)", meaning: "giáo phái / nhóm tôn giáo nhỏ", collocations: "", core: false },
+            { id: "T2-P1-19", test: "T2", passage: "P1", num: 19, term: "fragment", pos: "(n)", meaning: "mảnh vụn / mảnh vỡ / phần còn sót lại", collocations: "", core: true },
+            { id: "T2-P1-20", test: "T2", passage: "P1", num: 20, term: "fall out of use", pos: "(v)", meaning: "không còn được sử dụng / bị bỏ đi", collocations: "", core: true },
+            { id: "T2-P1-21", test: "T2", passage: "P1", num: 21, term: "testament", pos: "(n)", meaning: "di chúc / bằng chứng / lời chứng", collocations: "", core: false },
+            { id: "T2-P1-22", test: "T2", passage: "P1", num: 22, term: "sectarian regulation", pos: "(n)", meaning: "quy định của giáo phái / quy định mang tính giáo phái", collocations: "", core: false },
+            { id: "T2-P1-23", test: "T2", passage: "P1", num: 23, term: "religious writings", pos: "(n)", meaning: "tác phẩm tôn giáo / văn bản tôn giáo", collocations: "", core: false },
+            { id: "T2-P1-24", test: "T2", passage: "P1", num: 24, term: "parchment", pos: "(n)", meaning: "giấy da (dùng để viết trong thời cổ)", collocations: "", core: false },
+            { id: "T2-P1-25", test: "T2", passage: "P1", num: 25, term: "chisel", pos: "(v)", meaning: "đục / đẽo (thường là đá hoặc gỗ)", collocations: "", core: false },
+            { id: "T2-P1-26", test: "T2", passage: "P1", num: 26, term: "withstand the passage of time", pos: "(phr)", meaning: "chịu được sự thử thách của thời gian", collocations: "", core: true },
+            { id: "T2-P1-27", test: "T2", passage: "P1", num: 27, term: "intriguing", pos: "(adj)", meaning: "hấp dẫn / kích thích tò mò / thú vị", collocations: "", core: true },
+            { id: "T2-P1-28", test: "T2", passage: "P1", num: 28, term: "silver caches", pos: "(n)", meaning: "kho bạc / kho giấu bạc / kho chứa bạc (bí mật)", collocations: "", core: false },
+            { id: "T2-P1-29", test: "T2", passage: "P1", num: 29, term: "unconventional", pos: "(adj)", meaning: "không theo lối thông thường / khác thường", collocations: "", core: true },
+            { id: "T2-P1-30", test: "T2", passage: "P1", num: 30, term: "dozens of something", pos: "(phr)", meaning: "hàng tá / rất nhiều", collocations: "", core: false },
+            { id: "T2-P1-31", test: "T2", passage: "P1", num: 31, term: "hoard", pos: "(n)", meaning: "kho tích trữ / kho báu (bí mật)", collocations: "", core: false },
+            { id: "T2-P1-32", test: "T2", passage: "P1", num: 32, term: "pillage", pos: "(v)", meaning: "cướp bóc / tàn phá (thường trong chiến tranh)", collocations: "", core: false },
+            { id: "T2-P1-33", test: "T2", passage: "P1", num: 33, term: "educational institution", pos: "(n)", meaning: "cơ sở giáo dục / trường học", collocations: "", core: true },
+            { id: "T2-P1-34", test: "T2", passage: "P1", num: 34, term: "negotiate", pos: "(v)", meaning: "đàm phán / thương lượng", collocations: "", core: true },
+            { id: "T2-P1-35", test: "T2", passage: "P1", num: 35, term: "assemble → reassemble", pos: "(v)", meaning: "lắp ráp / tập hợp (lại với nhau) → lắp ráp lại / tập hợp lại (sau khi đã tách rời)", collocations: "", core: true },
+            { id: "T2-P1-36", test: "T2", passage: "P1", num: 36, term: "provide insight into something", pos: "(phr)", meaning: "cung cấp cái nhìn sâu sắc về điều gì", collocations: "", core: true },
+            { id: "T2-P1-37", test: "T2", passage: "P1", num: 37, term: "decipher", pos: "(v)", meaning: "giải mã / giải nghĩa (văn bản/bí ẩn/ký hiệu cổ)", collocations: "", core: true },
+            { id: "T2-P1-38", test: "T2", passage: "P1", num: 38, term: "statesman", pos: "(n)", meaning: "chính khách / nhà chính trị có uy tín", collocations: "", core: false },
+            { id: "T2-P1-39", test: "T2", passage: "P1", num: 39, term: "purchase", pos: "(v, n)", meaning: "(v) mua / (n) sự mua hàng / món hàng đã mua", collocations: "", core: true },
+
+            // =====================================================================
+            // TEST 2 — PASSAGE 2: A second attempt at domesticating the tomato (40)
+            // =====================================================================
+            { id: "T2-P2-1", test: "T2", passage: "P2", num: 1, term: "domesticate → domestication", pos: "(v → n)", meaning: "thuần hóa (động vật, cây trồng) / làm quen với cuộc sống gia đình → sự thuần hóa / quá trình nuôi trồng trong nhà", collocations: "", core: true },
+            { id: "T2-P2-2", test: "T2", passage: "P2", num: 2, term: "at least", pos: "(phr)", meaning: "ít nhất / tối thiểu", collocations: "", core: false },
+            { id: "T2-P2-3", test: "T2", passage: "P2", num: 3, term: "wild tomato", pos: "(n)", meaning: "cà chua hoang dại", collocations: "", core: false },
+            { id: "T2-P2-4", test: "T2", passage: "P2", num: 4, term: "cultivate → cultivation", pos: "(v → n)", meaning: "trồng trọt / gieo trồng / nuôi dưỡng (kỹ năng, mối quan hệ) → sự canh tác / sự nuôi dưỡng / sự bồi dưỡng", collocations: "", core: true },
+            { id: "T2-P2-5", test: "T2", passage: "P2", num: 5, term: "nutritious → nutrition → nutrient", pos: "(adj → n)", meaning: "bổ dưỡng / giàu dinh dưỡng → dinh dưỡng / quá trình nuôi dưỡng → chất dinh dưỡng / dưỡng chất", collocations: "", core: true },
+            { id: "T2-P2-6", test: "T2", passage: "P2", num: 6, term: "genome editing technique", pos: "(n)", meaning: "kỹ thuật chỉnh sửa bộ gen", collocations: "", core: false },
+            { id: "T2-P2-7", test: "T2", passage: "P2", num: 7, term: "deliberately", pos: "(adv)", meaning: "cố tình / một cách có chủ đích / thận trọng", collocations: "", core: true },
+            { id: "T2-P2-8", test: "T2", passage: "P2", num: 8, term: "living cell >< dying cell", pos: "(n)", meaning: "tế bào sống >< tế bào đang chết / tế bào suy thoái", collocations: "", core: false },
+            { id: "T2-P2-9", test: "T2", passage: "P2", num: 9, term: "genetic material", pos: "(n)", meaning: "vật chất di truyền (DNA, RNA)", collocations: "", core: false },
+            { id: "T2-P2-10", test: "T2", passage: "P2", num: 10, term: "alter → alternative", pos: "(v → adj, n)", meaning: "thay đổi / biến đổi / chỉnh sửa → thay thế / khác / dự phòng / sự lựa chọn thay thế / giải pháp thay thế", collocations: "", core: true },
+            { id: "T2-P2-11", test: "T2", passage: "P2", num: 11, term: "appealing", pos: "(adj)", meaning: "hấp dẫn / lôi cuốn / thu hút", collocations: "", core: true },
+            { id: "T2-P2-12", test: "T2", passage: "P2", num: 12, term: "fast-track", pos: "(adj)", meaning: "nhanh chóng / rút ngắn thời gian (tiến trình)", collocations: "", core: true },
+            { id: "T2-P2-13", test: "T2", passage: "P2", num: 13, term: "food supply", pos: "(n)", meaning: "nguồn cung cấp lương thực / dự trữ thực phẩm", collocations: "", core: true },
+            { id: "T2-P2-14", test: "T2", passage: "P2", num: 14, term: "resistant", pos: "(adj)", meaning: "chống chịu / kháng lại / bền bỉ", collocations: "resistant to diseases", core: true },
+            { id: "T2-P2-15", test: "T2", passage: "P2", num: 15, term: "devastate", pos: "(v)", meaning: "tàn phá / phá hủy / gây thiệt hại nặng nề", collocations: "", core: true },
+            { id: "T2-P2-16", test: "T2", passage: "P2", num: 16, term: "wheat crop", pos: "(n)", meaning: "vụ lúa mì / cây trồng lúa mì", collocations: "", core: false },
+            { id: "T2-P2-17", test: "T2", passage: "P2", num: 17, term: "edible plant", pos: "(n)", meaning: "cây có thể ăn được / thực vật ăn được", collocations: "", core: false },
+            { id: "T2-P2-18", test: "T2", passage: "P2", num: 18, term: "mimic", pos: "(v)", meaning: "bắt chước / mô phỏng", collocations: "", core: true },
+            { id: "T2-P2-19", test: "T2", passage: "P2", num: 19, term: "sorghum", pos: "(n)", meaning: "cây lúa miến (ngũ cốc nhiệt đới)", collocations: "", core: false },
+            { id: "T2-P2-20", test: "T2", passage: "P2", num: 20, term: "native to", pos: "(adj)", meaning: "có nguồn gốc từ / đặc hữu ở", collocations: "", core: true },
+            { id: "T2-P2-21", test: "T2", passage: "P2", num: 21, term: "breeding", pos: "(n)", meaning: "sự nhân giống / lai tạo / nuôi dưỡng", collocations: "", core: false },
+            { id: "T2-P2-22", test: "T2", passage: "P2", num: 22, term: "mutation", pos: "(n)", meaning: "sự đột biến (gen)", collocations: "", core: false },
+            { id: "T2-P2-23", test: "T2", passage: "P2", num: 23, term: "genetic structure", pos: "(n)", meaning: "cấu trúc di truyền", collocations: "", core: false },
+            { id: "T2-P2-24", test: "T2", passage: "P2", num: 24, term: "desirable trait >< undesirable", pos: "(adj)", meaning: "đặc điểm mong muốn / tính trạng có lợi >< không mong muốn / có hại / bất lợi", collocations: "", core: true },
+            { id: "T2-P2-25", test: "T2", passage: "P2", num: 25, term: "diversity", pos: "(n)", meaning: "sự đa dạng / phong phú", collocations: "", core: true },
+            { id: "T2-P2-26", test: "T2", passage: "P2", num: 26, term: "strain → wild strain", pos: "(v, n → n)", meaning: "(v) căng ra / làm quá sức / kéo căng / (n) chủng loại (vi khuẩn, thực vật) / sự căng thẳng / gánh nặng → chủng hoang dại (cây, vi khuẩn, vi sinh vật tự nhiên)", collocations: "", core: true },
+            { id: "T2-P2-27", test: "T2", passage: "P2", num: 27, term: "from scratch", pos: "(phr)", meaning: "từ đầu / từ con số 0", collocations: "", core: true },
+            { id: "T2-P2-28", test: "T2", passage: "P2", num: 28, term: "flora", pos: "(n)", meaning: "hệ thực vật / quần thể thực vật", collocations: "", core: false },
+            { id: "T2-P2-29", test: "T2", passage: "P2", num: 29, term: "truss", pos: "(n)", meaning: "chùm (hoa, quả) / giàn, khung chống đỡ", collocations: "", core: false },
+            { id: "T2-P2-30", test: "T2", passage: "P2", num: 30, term: "pigment", pos: "(n)", meaning: "sắc tố / chất màu", collocations: "", core: false },
+            { id: "T2-P2-31", test: "T2", passage: "P2", num: 31, term: "aromatic → aroma", pos: "(adj → n)", meaning: "thơm / có hương vị đặc trưng → mùi thơm / hương vị dễ chịu", collocations: "", core: false },
+            { id: "T2-P2-32", test: "T2", passage: "P2", num: 32, term: "salt tolerant", pos: "(adj)", meaning: "chịu mặn / kháng muối", collocations: "", core: false },
+            { id: "T2-P2-33", test: "T2", passage: "P2", num: 33, term: "heat tolerant", pos: "(adj)", meaning: "chịu nhiệt / chống nóng", collocations: "", core: false },
+            { id: "T2-P2-34", test: "T2", passage: "P2", num: 34, term: "sprawl", pos: "(v, n)", meaning: "(v) lan rộng / trải dài / ngổn ngang / (n) sự bành trướng / sự phát triển tràn lan", collocations: "a sprawling growth", core: true },
+            { id: "T2-P2-35", test: "T2", passage: "P2", num: 35, term: "regulatory", pos: "(adj)", meaning: "thuộc quản lý / điều tiết / quy định", collocations: "regulatory approval", core: true },
+            { id: "T2-P2-36", test: "T2", passage: "P2", num: 36, term: "commercial", pos: "(adj)", meaning: "mang tính thương mại / buôn bán / sinh lời", collocations: "", core: true },
+            { id: "T2-P2-37", test: "T2", passage: "P2", num: 37, term: "staple crop", pos: "(n)", meaning: "cây lương thực chính / cây trồng chủ lực", collocations: "", core: true },
+            { id: "T2-P2-38", test: "T2", passage: "P2", num: 38, term: "obscure", pos: "(adj, v)", meaning: "(adj) ít người biết / mờ mịt / khó hiểu / (v) che khuất / làm mờ / che giấu", collocations: "obscure plants", core: true },
+            { id: "T2-P2-39", test: "T2", passage: "P2", num: 39, term: "catapult", pos: "(v)", meaning: "phóng / đẩy nhanh / đưa lên vị trí cao bất ngờ", collocations: "", core: true },
+            { id: "T2-P2-40", test: "T2", passage: "P2", num: 40, term: "environmental challenges", pos: "(n)", meaning: "thách thức môi trường / khó khăn liên quan đến môi trường", collocations: "", core: true },
+
+            // =====================================================================
+            // TEST 2 — PASSAGE 3: Insight or Evolution (102)
+            // =====================================================================
+            { id: "T2-P3-1", test: "T2", passage: "P3", num: 1, term: "insight", pos: "(n)", meaning: "sự hiểu biết sâu sắc / cái nhìn thấu đáo", collocations: "", core: true },
+            { id: "T2-P3-2", test: "T2", passage: "P3", num: 2, term: "evolve → evolution", pos: "(v → n)", meaning: "tiến hóa / phát triển dần dần → sự tiến hóa / quá trình phát triển", collocations: "", core: true },
+            { id: "T2-P3-3", test: "T2", passage: "P3", num: 3, term: "innovative behavior", pos: "(n)", meaning: "hành vi đổi mới, sáng tạo", collocations: "", core: true },
+            { id: "T2-P3-4", test: "T2", passage: "P3", num: 4, term: "result from", pos: "(phr)", meaning: "bắt nguồn từ / là kết quả của", collocations: "", core: true },
+            { id: "T2-P3-5", test: "T2", passage: "P3", num: 5, term: "result in something", pos: "(phr)", meaning: "dẫn đến điều gì", collocations: "", core: true },
+            { id: "T2-P3-6", test: "T2", passage: "P3", num: 6, term: "sheer", pos: "(adj)", meaning: "tuyệt đối / hoàn toàn / dốc đứng (tùy ngữ cảnh)", collocations: "", core: true },
+            { id: "T2-P3-7", test: "T2", passage: "P3", num: 7, term: "genius", pos: "(n)", meaning: "thiên tài / trí tuệ xuất chúng", collocations: "", core: false },
+            { id: "T2-P3-8", test: "T2", passage: "P3", num: 8, term: "intellectual", pos: "(adj)", meaning: "thuộc về trí tuệ / có học thức", collocations: "", core: true },
+            { id: "T2-P3-9", test: "T2", passage: "P3", num: 9, term: "naturalist", pos: "(n)", meaning: "nhà tự nhiên học", collocations: "", core: false },
+            { id: "T2-P3-10", test: "T2", passage: "P3", num: 10, term: "theoretical physicist", pos: "(n)", meaning: "nhà vật lý lý thuyết", collocations: "", core: false },
+            { id: "T2-P3-11", test: "T2", passage: "P3", num: 11, term: "mathematical physicist", pos: "(n)", meaning: "nhà vật lý toán học", collocations: "", core: false },
+            { id: "T2-P3-12", test: "T2", passage: "P3", num: 12, term: "unique contribution", pos: "(n)", meaning: "đóng góp độc đáo / duy nhất", collocations: "", core: true },
+            { id: "T2-P3-13", test: "T2", passage: "P3", num: 13, term: "disregard", pos: "(v)", meaning: "phớt lờ / coi thường", collocations: "", core: true },
+            { id: "T2-P3-14", test: "T2", passage: "P3", num: 14, term: "prior", pos: "(adj)", meaning: "trước đó / ưu tiên hơn", collocations: "prior experience", core: true },
+            { id: "T2-P3-15", test: "T2", passage: "P3", num: 15, term: "place great weight on something", pos: "(phr)", meaning: "coi trọng điều gì đó", collocations: "", core: true },
+            { id: "T2-P3-16", test: "T2", passage: "P3", num: 16, term: "promote breakthrough scientific achievement", pos: "(phr)", meaning: "thúc đẩy thành tựu khoa học đột phá", collocations: "", core: true },
+            { id: "T2-P3-17", test: "T2", passage: "P3", num: 17, term: "spontaneously", pos: "(adv)", meaning: "một cách tự phát / bộc phát", collocations: "", core: true },
+            { id: "T2-P3-18", test: "T2", passage: "P3", num: 18, term: "pop into someone's head", pos: "(phr)", meaning: "nảy ra trong đầu ai đó", collocations: "", core: false },
+            { id: "T2-P3-19", test: "T2", passage: "P3", num: 19, term: "fully formed", pos: "(adj)", meaning: "hoàn chỉnh / phát triển đầy đủ", collocations: "", core: false },
+            { id: "T2-P3-20", test: "T2", passage: "P3", num: 20, term: "functional", pos: "(adj)", meaning: "hoạt động tốt / có chức năng", collocations: "", core: false },
+            { id: "T2-P3-21", test: "T2", passage: "P3", num: 21, term: "misrepresent", pos: "(v)", meaning: "trình bày sai / xuyên tạc", collocations: "", core: true },
+            { id: "T2-P3-22", test: "T2", passage: "P3", num: 22, term: "the real nature of something", pos: "(n)", meaning: "bản chất thực sự của điều gì đó", collocations: "", core: true },
+            { id: "T2-P3-23", test: "T2", passage: "P3", num: 23, term: "realm", pos: "(n)", meaning: "lĩnh vực / vương quốc", collocations: "", core: true },
+            { id: "T2-P3-24", test: "T2", passage: "P3", num: 24, term: "human endeavor", pos: "(n)", meaning: "nỗ lực của con người", collocations: "", core: true },
+            { id: "T2-P3-25", test: "T2", passage: "P3", num: 25, term: "set aside", pos: "(v)", meaning: "gác sang một bên / để dành", collocations: "", core: true },
+            { id: "T2-P3-26", test: "T2", passage: "P3", num: 26, term: "monumental", pos: "(adj)", meaning: "vĩ đại / đồ sộ / mang tính lịch sử", collocations: "monumental contributions", core: true },
+            { id: "T2-P3-27", test: "T2", passage: "P3", num: 27, term: "be duly celebrated", pos: "(phr)", meaning: "được công nhận, tôn vinh xứng đáng", collocations: "", core: false },
+            { id: "T2-P3-28", test: "T2", passage: "P3", num: 28, term: "trial", pos: "(n)", meaning: "thử nghiệm / phiên tòa", collocations: "", core: false },
+            { id: "T2-P3-29", test: "T2", passage: "P3", num: 29, term: "undermine the notion", pos: "(phr)", meaning: "làm suy yếu quan điểm", collocations: "", core: true },
+            { id: "T2-P3-30", test: "T2", passage: "P3", num: 30, term: "cumulative", pos: "(adj)", meaning: "tích lũy / dồn lại", collocations: "cumulative nature", core: true },
+            { id: "T2-P3-31", test: "T2", passage: "P3", num: 31, term: "scientific progress", pos: "(n)", meaning: "tiến bộ khoa học", collocations: "", core: true },
+            { id: "T2-P3-32", test: "T2", passage: "P3", num: 32, term: "unheralded", pos: "(adj)", meaning: "không được công nhận / không báo trước", collocations: "unheralded scientist", core: false },
+            { id: "T2-P3-33", test: "T2", passage: "P3", num: 33, term: "postulate", pos: "(v)", meaning: "giả định / đưa ra giả thuyết", collocations: "", core: true },
+            { id: "T2-P3-34", test: "T2", passage: "P3", num: 34, term: "existence", pos: "(n)", meaning: "sự tồn tại", collocations: "", core: true },
+            { id: "T2-P3-35", test: "T2", passage: "P3", num: 35, term: "periodic table", pos: "(n)", meaning: "bảng tuần hoàn", collocations: "", core: false },
+            { id: "T2-P3-36", test: "T2", passage: "P3", num: 36, term: "noteworthy", pos: "(adj)", meaning: "đáng chú ý", collocations: "", core: true },
+            { id: "T2-P3-37", test: "T2", passage: "P3", num: 37, term: "fanciful theory", pos: "(n)", meaning: "lý thuyết viển vông / phi thực tế", collocations: "", core: false },
+            { id: "T2-P3-38", test: "T2", passage: "P3", num: 38, term: "amid", pos: "(prep)", meaning: "giữa (bối cảnh)", collocations: "", core: true },
+            { id: "T2-P3-39", test: "T2", passage: "P3", num: 39, term: "wild speculation", pos: "(n)", meaning: "suy đoán hoang đường", collocations: "", core: false },
+            { id: "T2-P3-40", test: "T2", passage: "P3", num: 40, term: "novel", pos: "(adj)", meaning: "mới lạ", collocations: "a novel theory", core: true },
+            { id: "T2-P3-41", test: "T2", passage: "P3", num: 41, term: "atom → atomic theory", pos: "(n)", meaning: "nguyên tử → thuyết nguyên tử", collocations: "", core: false },
+            { id: "T2-P3-42", test: "T2", passage: "P3", num: 42, term: "prize-winning father", pos: "(n)", meaning: "người cha từng đoạt giải (thường là Nobel)", collocations: "", core: false },
+            { id: "T2-P3-43", test: "T2", passage: "P3", num: 43, term: "jump off from an interesting idea", pos: "(phr)", meaning: "phát triển từ một ý tưởng thú vị", collocations: "", core: false },
+            { id: "T2-P3-44", test: "T2", passage: "P3", num: 44, term: "conceive", pos: "(v)", meaning: "hình thành (ý tưởng) / tưởng tượng / thụ thai", collocations: "conceive a plan/idea", core: true },
+            { id: "T2-P3-45", test: "T2", passage: "P3", num: 45, term: "collective", pos: "(adj)", meaning: "tập thể / mang tính chung", collocations: "collective effort", core: true },
+            { id: "T2-P3-46", test: "T2", passage: "P3", num: 46, term: "enterprise", pos: "(n)", meaning: "tổ chức kinh doanh / công cuộc / sáng kiến lớn", collocations: "scientific enterprise", core: true },
+            { id: "T2-P3-47", test: "T2", passage: "P3", num: 47, term: "glean", pos: "(v)", meaning: "thu thập thông tin từng chút một", collocations: "glean insight/information", core: true },
+            { id: "T2-P3-48", test: "T2", passage: "P3", num: 48, term: "be constantly evolving", pos: "(phr)", meaning: "không ngừng phát triển / tiến hóa", collocations: "", core: true },
+            { id: "T2-P3-49", test: "T2", passage: "P3", num: 49, term: "biological system", pos: "(n)", meaning: "hệ thống sinh học", collocations: "", core: false },
+            { id: "T2-P3-50", test: "T2", passage: "P3", num: 50, term: "organism", pos: "(n)", meaning: "sinh vật, cơ thể sống", collocations: "", core: false },
+            { id: "T2-P3-51", test: "T2", passage: "P3", num: 51, term: "characteristics", pos: "(n)", meaning: "đặc điểm, đặc trưng", collocations: "physical/behavioral characteristics", core: true },
+            { id: "T2-P3-52", test: "T2", passage: "P3", num: 52, term: "genetic mutations", pos: "(n)", meaning: "đột biến di truyền", collocations: "", core: false },
+            { id: "T2-P3-53", test: "T2", passage: "P3", num: 53, term: "arbitrary", pos: "(adj)", meaning: "tùy tiện / ngẫu nhiên / không theo quy luật", collocations: "arbitrary choice/decision", core: true },
+            { id: "T2-P3-54", test: "T2", passage: "P3", num: 54, term: "accidental", pos: "(adj)", meaning: "tình cờ, không chủ ý", collocations: "accidental discovery", core: true },
+            { id: "T2-P3-55", test: "T2", passage: "P3", num: 55, term: "mutations of ideas", pos: "(n)", meaning: "sự biến đổi bất thường (đột biến) của ý tưởng", collocations: "", core: false },
+            { id: "T2-P3-56", test: "T2", passage: "P3", num: 56, term: "pave the way for something", pos: "(phr)", meaning: "mở đường cho, tạo điều kiện cho", collocations: "pave the way for innovation", core: true },
+            { id: "T2-P3-57", test: "T2", passage: "P3", num: 57, term: "advance", pos: "(n)", meaning: "bước tiến, sự tiến bộ", collocations: "technological/scientific advances", core: true },
+            { id: "T2-P3-58", test: "T2", passage: "P3", num: 58, term: "thrive", pos: "(v)", meaning: "phát triển mạnh mẽ, thịnh vượng", collocations: "startups thrive in competitive markets", core: true },
+            { id: "T2-P3-59", test: "T2", passage: "P3", num: 59, term: "reproduce", pos: "(v)", meaning: "sinh sản / sao chép / tái hiện", collocations: "reproduce an experiment/result", core: true },
+            { id: "T2-P3-60", test: "T2", passage: "P3", num: 60, term: "evolutionary view", pos: "(n)", meaning: "quan điểm dựa trên học thuyết tiến hóa", collocations: "", core: false },
+            { id: "T2-P3-61", test: "T2", passage: "P3", num: 61, term: "behavioral innovation", pos: "(n)", meaning: "đổi mới trong hành vi", collocations: "", core: false },
+            { id: "T2-P3-62", test: "T2", passage: "P3", num: 62, term: "domain", pos: "(n)", meaning: "lĩnh vực / phạm vi chuyên môn", collocations: "domain of science/biology", core: true },
+            { id: "T2-P3-63", test: "T2", passage: "P3", num: 63, term: "stirrup placement", pos: "(n)", meaning: "vị trí đặt bàn đạp cưỡi ngựa", collocations: "", core: false },
+            { id: "T2-P3-64", test: "T2", passage: "P3", num: 64, term: "speed advantage", pos: "(n)", meaning: "lợi thế về tốc độ", collocations: "", core: false },
+            { id: "T2-P3-65", test: "T2", passage: "P3", num: 65, term: "jockey", pos: "(n)", meaning: "tay đua ngựa", collocations: "", core: false },
+            { id: "T2-P3-66", test: "T2", passage: "P3", num: 66, term: "methodical investigation", pos: "(n)", meaning: "nghiên cứu có phương pháp, bài bản", collocations: "", core: true },
+            { id: "T2-P3-67", test: "T2", passage: "P3", num: 67, term: "extensive film record", pos: "(n)", meaning: "dữ liệu video phong phú (ghi lại thí nghiệm hoặc quan sát)", collocations: "", core: false },
+            { id: "T2-P3-68", test: "T2", passage: "P3", num: 68, term: "conduct", pos: "(v)", meaning: "tiến hành / thực hiện", collocations: "conduct research/experiments/surveys", core: true },
+            { id: "T2-P3-69", test: "T2", passage: "P3", num: 69, term: "confer", pos: "(v)", meaning: "trao / ban (danh hiệu) hoặc thảo luận", collocations: "confer a degree/title", core: false },
+            { id: "T2-P3-70", test: "T2", passage: "P3", num: 70, term: "leg injury", pos: "(n)", meaning: "chấn thương chân", collocations: "", core: false },
+            { id: "T2-P3-71", test: "T2", passage: "P3", num: 71, term: "bend someone's knee", pos: "(phr)", meaning: "gập đầu gối / quỳ gối (trong thể thao hay chiến đấu)", collocations: "", core: false },
+            { id: "T2-P3-72", test: "T2", passage: "P3", num: 72, term: "outrun", pos: "(v)", meaning: "chạy nhanh hơn / vượt mặt", collocations: "", core: false },
+            { id: "T2-P3-73", test: "T2", passage: "P3", num: 73, term: "rival", pos: "(n)", meaning: "đối thủ / người cạnh tranh", collocations: "", core: true },
+            { id: "T2-P3-74", test: "T2", passage: "P3", num: 74, term: "widespread adoption", pos: "(n)", meaning: "sự phổ biến / được áp dụng rộng rãi", collocations: "", core: true },
+            { id: "T2-P3-75", test: "T2", passage: "P3", num: 75, term: "thoroughbred racing", pos: "(n)", meaning: "đua ngựa thuần chủng (thường mang tính thể thao chuyên nghiệp)", collocations: "", core: false },
+            { id: "T2-P3-76", test: "T2", passage: "P3", num: 76, term: "misadventure", pos: "(n)", meaning: "tai nạn / rủi ro bất ngờ", collocations: "", core: false },
+            { id: "T2-P3-77", test: "T2", passage: "P3", num: 77, term: "serendipity", pos: "(n)", meaning: "sự tình cờ may mắn (thường dùng trong phát hiện khoa học)", collocations: "", core: true },
+            { id: "T2-P3-78", test: "T2", passage: "P3", num: 78, term: "figure out", pos: "(v)", meaning: "tìm ra / hiểu ra / giải quyết", collocations: "", core: true },
+            { id: "T2-P3-79", test: "T2", passage: "P3", num: 79, term: "bookmark", pos: "(n)", meaning: "dấu trang (sách/website)", collocations: "", core: false },
+            { id: "T2-P3-80", test: "T2", passage: "P3", num: 80, term: "hymn book", pos: "(n)", meaning: "sách thánh ca (thường dùng trong nhà thờ)", collocations: "", core: false },
+            { id: "T2-P3-81", test: "T2", passage: "P3", num: 81, term: "ingenious", pos: "(adj)", meaning: "khéo léo / sáng tạo / tài tình", collocations: "an ingenious solution/idea/invention", core: true },
+            { id: "T2-P3-82", test: "T2", passage: "P3", num: 82, term: "banal", pos: "(adj)", meaning: "tầm thường / sáo rỗng / thiếu sáng tạo", collocations: "a banal idea; banal and mechanical forces", core: true },
+            { id: "T2-P3-83", test: "T2", passage: "P3", num: 83, term: "the laws of science", pos: "(n)", meaning: "các định luật khoa học", collocations: "the law of gravity, the laws of thermodynamics", core: false },
+            { id: "T2-P3-84", test: "T2", passage: "P3", num: 84, term: "scientific utility", pos: "(n)", meaning: "giá trị ứng dụng khoa học / tính hữu ích trong khoa học", collocations: "", core: true },
+            { id: "T2-P3-85", test: "T2", passage: "P3", num: 85, term: "enduring contribution", pos: "(n)", meaning: "đóng góp lâu dài / bền vững", collocations: "", core: true },
+            { id: "T2-P3-86", test: "T2", passage: "P3", num: 86, term: "merely", pos: "(adv)", meaning: "chỉ đơn thuần là / chỉ đơn giản là", collocations: "he is merely a technician, not a scientist", core: true },
+            { id: "T2-P3-87", test: "T2", passage: "P3", num: 87, term: "refrain from", pos: "(v)", meaning: "kiềm chế / tránh làm gì đó", collocations: "refrain from commenting", core: true },
+            { id: "T2-P3-88", test: "T2", passage: "P3", num: 88, term: "law of natural selection", pos: "(n)", meaning: "quy luật chọn lọc tự nhiên (thuyết tiến hóa của Darwin)", collocations: "", core: false },
+            { id: "T2-P3-89", test: "T2", passage: "P3", num: 89, term: "the law of effect", pos: "(n)", meaning: "định luật hiệu ứng (trong tâm lý học – hành vi dẫn đến kết quả tốt sẽ được lặp lại)", collocations: "", core: false },
+            { id: "T2-P3-90", test: "T2", passage: "P3", num: 90, term: "mechanical process", pos: "(n)", meaning: "quy trình cơ học / máy móc (thiếu sáng tạo, làm theo thói quen)", collocations: "", core: false },
+            { id: "T2-P3-91", test: "T2", passage: "P3", num: 91, term: "variation", pos: "(n)", meaning: "sự biến đổi / sự đa dạng", collocations: "genetic variation", core: true },
+            { id: "T2-P3-92", test: "T2", passage: "P3", num: 92, term: "selection", pos: "(n)", meaning: "sự chọn lọc", collocations: "natural selection", core: false },
+            { id: "T2-P3-93", test: "T2", passage: "P3", num: 93, term: "objective", pos: "(n)", meaning: "mục tiêu / khách quan", collocations: "achieve one's objective", core: true },
+            { id: "T2-P3-94", test: "T2", passage: "P3", num: 94, term: "provenance", pos: "(n)", meaning: "nguồn gốc / xuất xứ", collocations: "the provenance of an artifact", core: false },
+            { id: "T2-P3-95", test: "T2", passage: "P3", num: 95, term: "raw material", pos: "(n)", meaning: "nguyên liệu thô", collocations: "rubber, coal, oil are raw materials", core: true },
+            { id: "T2-P3-96", test: "T2", passage: "P3", num: 96, term: "constrain", pos: "(v)", meaning: "hạn chế / ràng buộc", collocations: "constrain creativity", core: true },
+            { id: "T2-P3-97", test: "T2", passage: "P3", num: 97, term: "disprove", pos: "(v)", meaning: "bác bỏ / chứng minh là sai", collocations: "disprove a theory", core: true },
+            { id: "T2-P3-98", test: "T2", passage: "P3", num: 98, term: "justify", pos: "(v)", meaning: "biện minh / chứng minh là đúng", collocations: "justify your opinion", core: true },
+            { id: "T2-P3-99", test: "T2", passage: "P3", num: 99, term: "acknowledge", pos: "(v)", meaning: "công nhận / thừa nhận", collocations: "acknowledge someone's contribution", core: true },
+            { id: "T2-P3-100", test: "T2", passage: "P3", num: 100, term: "compromise", pos: "(v, n)", meaning: "(v) thỏa hiệp / làm tổn hại (giá trị) / (n) sự thỏa hiệp", collocations: "compromise one's integrity", core: true },
+            { id: "T2-P3-101", test: "T2", passage: "P3", num: 101, term: "modify", pos: "(v)", meaning: "điều chỉnh / sửa đổi", collocations: "modify a design/plan", core: true },
+            { id: "T2-P3-102", test: "T2", passage: "P3", num: 102, term: "necessity", pos: "(n)", meaning: "sự cần thiết / điều tất yếu", collocations: "a necessity for survival", core: true },
+
+            // =====================================================================
+            // TEST 3 — PASSAGE 1: The thylacine (61)
+            // =====================================================================
+            { id: "T3-P1-1", test: "T3", passage: "P1", num: 1, term: "thylacine", pos: "(n)", meaning: "thú có túi sói Tasmania, một loài đã tuyệt chủng", collocations: "", core: false },
+            { id: "T3-P1-2", test: "T3", passage: "P1", num: 2, term: "tasmanian tiger", pos: "(n)", meaning: "hổ Tasmania (tên khác của thylacine)", collocations: "", core: false },
+            { id: "T3-P1-3", test: "T3", passage: "P1", num: 3, term: "marsupial", pos: "(n)", meaning: "động vật có túi (như kangaroo, koala)", collocations: "", core: false },
+            { id: "T3-P1-4", test: "T3", passage: "P1", num: 4, term: "superficial", pos: "(adj)", meaning: "nông cạn / bề ngoài, hời hợt", collocations: "", core: true },
+            { id: "T3-P1-5", test: "T3", passage: "P1", num: 5, term: "resemblance", pos: "(n)", meaning: "sự giống nhau, sự tương đồng", collocations: "superficial resemblance", core: true },
+            { id: "T3-P1-6", test: "T3", passage: "P1", num: 6, term: "stripe", pos: "(n)", meaning: "sọc / vạch màu", collocations: "", core: false },
+            { id: "T3-P1-7", test: "T3", passage: "P1", num: 7, term: "rear", pos: "(n, v)", meaning: "(n) phía sau / đuôi sau / (v) nuôi dưỡng / chăn nuôi", collocations: "", core: true },
+            { id: "T3-P1-8", test: "T3", passage: "P1", num: 8, term: "terrain", pos: "(n)", meaning: "địa hình / vùng đất", collocations: "", core: true },
+            { id: "T3-P1-9", test: "T3", passage: "P1", num: 9, term: "dense forest", pos: "(n)", meaning: "rừng rậm rạp", collocations: "", core: false },
+            { id: "T3-P1-10", test: "T3", passage: "P1", num: 10, term: "eucalyptus forest", pos: "(n)", meaning: "rừng bạch đàn", collocations: "", core: false },
+            { id: "T3-P1-11", test: "T3", passage: "P1", num: 11, term: "prime habitat", pos: "(n)", meaning: "môi trường sống lý tưởng / môi trường sống chính", collocations: "", core: true },
+            { id: "T3-P1-12", test: "T3", passage: "P1", num: 12, term: "feeding", pos: "(n)", meaning: "sự cho ăn / quá trình kiếm ăn", collocations: "", core: false },
+            { id: "T3-P1-13", test: "T3", passage: "P1", num: 13, term: "in terms of", pos: "(phr)", meaning: "xét về mặt / liên quan đến", collocations: "", core: true },
+            { id: "T3-P1-14", test: "T3", passage: "P1", num: 14, term: "muscular", pos: "(adj)", meaning: "cơ bắp / mạnh mẽ", collocations: "", core: false },
+            { id: "T3-P1-15", test: "T3", passage: "P1", num: 15, term: "carnivorous → carnivore", pos: "(adj → n)", meaning: "ăn thịt → động vật ăn thịt", collocations: "", core: false },
+            { id: "T3-P1-16", test: "T3", passage: "P1", num: 16, term: "distend", pos: "(v)", meaning: "phồng lên / căng ra", collocations: "", core: false },
+            { id: "T3-P1-17", test: "T3", passage: "P1", num: 17, term: "adaptation", pos: "(n)", meaning: "sự thích nghi / sự biến đổi phù hợp", collocations: "", core: true },
+            { id: "T3-P1-18", test: "T3", passage: "P1", num: 18, term: "compensate for something", pos: "(v)", meaning: "bù đắp cho / thay thế cho", collocations: "", core: true },
+            { id: "T3-P1-19", test: "T3", passage: "P1", num: 19, term: "scarce → scarcity", pos: "(adj → n)", meaning: "khan hiếm → sự khan hiếm", collocations: "food scarcity: tình trạng khan hiếm thức ăn", core: true },
+            { id: "T3-P1-20", test: "T3", passage: "P1", num: 20, term: "scent", pos: "(n)", meaning: "mùi hương / dấu vết mùi (dùng cho động vật săn mồi)", collocations: "", core: false },
+            { id: "T3-P1-21", test: "T3", passage: "P1", num: 21, term: "retreat", pos: "(v)", meaning: "rút lui / lui về", collocations: "", core: true },
+            { id: "T3-P1-22", test: "T3", passage: "P1", num: 22, term: "shelter", pos: "(n, v)", meaning: "(n) nơi trú ẩn / chỗ nương náu / (v) che chở / bảo vệ / trú ẩn", collocations: "", core: false },
+            { id: "T3-P1-23", test: "T3", passage: "P1", num: 23, term: "temperament", pos: "(n)", meaning: "tính khí / khí chất", collocations: "", core: false },
+            { id: "T3-P1-24", test: "T3", passage: "P1", num: 24, term: "nocturnal", pos: "(adj)", meaning: "sống về đêm", collocations: "", core: false },
+            { id: "T3-P1-25", test: "T3", passage: "P1", num: 25, term: "breeding season", pos: "(n)", meaning: "mùa sinh sản", collocations: "", core: false },
+            { id: "T3-P1-26", test: "T3", passage: "P1", num: 26, term: "indications", pos: "(n)", meaning: "dấu hiệu / chỉ dẫn", collocations: "", core: false },
+            { id: "T3-P1-27", test: "T3", passage: "P1", num: 27, term: "hairless", pos: "(adj)", meaning: "không có lông / trụi lông", collocations: "", core: false },
+            { id: "T3-P1-28", test: "T3", passage: "P1", num: 28, term: "pouch", pos: "(n)", meaning: "túi (của động vật có túi)", collocations: "", core: false },
+            { id: "T3-P1-29", test: "T3", passage: "P1", num: 29, term: "attach → attachment", pos: "(v → n)", meaning: "gắn vào / dính vào → sự gắn bó / sự kết nối", collocations: "", core: false },
+            { id: "T3-P1-30", test: "T3", passage: "P1", num: 30, term: "the young", pos: "(n)", meaning: "con non (của động vật)", collocations: "", core: false },
+            { id: "T3-P1-31", test: "T3", passage: "P1", num: 31, term: "well-hidden nest", pos: "(n)", meaning: "tổ được che giấu kỹ", collocations: "", core: false },
+            { id: "T3-P1-32", test: "T3", passage: "P1", num: 32, term: "hollow log", pos: "(n)", meaning: "khúc gỗ rỗng", collocations: "", core: false },
+            { id: "T3-P1-33", test: "T3", passage: "P1", num: 33, term: "widespread", pos: "(adj)", meaning: "lan rộng / phổ biến", collocations: "widespread phenomenon, widespread belief, widespread damage", core: true },
+            { id: "T3-P1-34", test: "T3", passage: "P1", num: 34, term: "occurrence", pos: "(n)", meaning: "sự xảy ra / hiện tượng", collocations: "", core: true },
+            { id: "T3-P1-35", test: "T3", passage: "P1", num: 35, term: "coincide → coincidence", pos: "(v → n)", meaning: "trùng hợp / xảy ra đồng thời → sự trùng hợp", collocations: "", core: true },
+            { id: "T3-P1-36", test: "T3", passage: "P1", num: 36, term: "arrival", pos: "(n)", meaning: "sự đến / sự xuất hiện", collocations: "", core: false },
+            { id: "T3-P1-37", test: "T3", passage: "P1", num: 37, term: "wild dog", pos: "(n)", meaning: "chó hoang", collocations: "dingo (n): chó hoang dingo ở Úc", core: false },
+            { id: "T3-P1-38", test: "T3", passage: "P1", num: 38, term: "dramatic decline", pos: "(n)", meaning: "sự suy giảm mạnh mẽ", collocations: "", core: true },
+            { id: "T3-P1-39", test: "T3", passage: "P1", num: 39, term: "be attributed to", pos: "(phr)", meaning: "được cho là do / quy cho là vì", collocations: "", core: true },
+            { id: "T3-P1-40", test: "T3", passage: "P1", num: 40, term: "relentless", pos: "(adj)", meaning: "không ngừng / không mệt mỏi", collocations: "relentless effort (n): nỗ lực không ngừng nghỉ", core: true },
+            { id: "T3-P1-41", test: "T3", passage: "P1", num: 41, term: "bounty hunter", pos: "(n)", meaning: "thợ săn tiền thưởng", collocations: "", core: false },
+            { id: "T3-P1-42", test: "T3", passage: "P1", num: 42, term: "determined", pos: "(adj)", meaning: "kiên quyết / quyết tâm", collocations: "", core: false },
+            { id: "T3-P1-43", test: "T3", passage: "P1", num: 43, term: "undoubtedly", pos: "(adv)", meaning: "chắc chắn / không nghi ngờ gì", collocations: "", core: true },
+            { id: "T3-P1-44", test: "T3", passage: "P1", num: 44, term: "settler", pos: "(n)", meaning: "người định cư", collocations: "", core: false },
+            { id: "T3-P1-45", test: "T3", passage: "P1", num: 45, term: "disappearance", pos: "(n)", meaning: "sự biến mất", collocations: "", core: true },
+            { id: "T3-P1-46", test: "T3", passage: "P1", num: 46, term: "prey species", pos: "(n)", meaning: "loài con mồi", collocations: "", core: false },
+            { id: "T3-P1-47", test: "T3", passage: "P1", num: 47, term: "distemper-like disease", pos: "(n)", meaning: "bệnh giống bệnh sài (distemper)", collocations: "", core: false },
+            { id: "T3-P1-48", test: "T3", passage: "P1", num: 48, term: "captivity → captive", pos: "(n → adj)", meaning: "tình trạng bị nuôi nhốt → bị giam giữ / bị nuôi nhốt", collocations: "", core: false },
+            { id: "T3-P1-49", test: "T3", passage: "P1", num: 49, term: "diminish", pos: "(v)", meaning: "làm giảm / suy yếu", collocations: "", core: true },
+            { id: "T3-P1-50", test: "T3", passage: "P1", num: 50, term: "speedy → speedily", pos: "(adj → adv)", meaning: "nhanh chóng → nhanh chóng", collocations: "", core: false },
+            { id: "T3-P1-51", test: "T3", passage: "P1", num: 51, term: "sway", pos: "(n, v)", meaning: "(n) quyền lực / sự ảnh hưởng / (v) chi phối / làm dao động", collocations: "have its full sway (phr): có ảnh hưởng hoàn toàn", core: false },
+            { id: "T3-P1-52", test: "T3", passage: "P1", num: 52, term: "extermination", pos: "(n)", meaning: "sự tiêu diệt / hủy diệt", collocations: "", core: true },
+            { id: "T3-P1-53", test: "T3", passage: "P1", num: 53, term: "public pressure", pos: "(n)", meaning: "sức ép dư luận", collocations: "", core: true },
+            { id: "T3-P1-54", test: "T3", passage: "P1", num: 54, term: "be sufficiently concerned about", pos: "(phr)", meaning: "quan tâm đầy đủ / lo lắng một cách đúng mức", collocations: "", core: true },
+            { id: "T3-P1-55", test: "T3", passage: "P1", num: 55, term: "on the edge of extinction", pos: "(n)", meaning: "trên bờ vực tuyệt chủng", collocations: "", core: true },
+            { id: "T3-P1-56", test: "T3", passage: "P1", num: 56, term: "pass a motion", pos: "(phr)", meaning: "thông qua một nghị quyết", collocations: "", core: false },
+            { id: "T3-P1-57", test: "T3", passage: "P1", num: 57, term: "definitive evidence", pos: "(n)", meaning: "bằng chứng xác thực / chắc chắn", collocations: "", core: true },
+            { id: "T3-P1-58", test: "T3", passage: "P1", num: 58, term: "declare → declaration", pos: "(v → n)", meaning: "tuyên bố / công bố → bản tuyên ngôn / sự tuyên bố", collocations: "", core: true },
+            { id: "T3-P1-59", test: "T3", passage: "P1", num: 59, term: "rehome", pos: "(v)", meaning: "tìm nơi ở mới (cho động vật)", collocations: "", core: false },
+            { id: "T3-P1-60", test: "T3", passage: "P1", num: 60, term: "impractical >< practical", pos: "(adj)", meaning: "không thực tế >< thực tế / hữu ích", collocations: "", core: true },
+            { id: "T3-P1-61", test: "T3", passage: "P1", num: 61, term: "legislation", pos: "(n)", meaning: "luật pháp / việc ban hành luật", collocations: "", core: true },
+
+            // =====================================================================
+            // TEST 3 — PASSAGE 2: Palm oil (62)
+            // =====================================================================
+            { id: "T3-P2-1", test: "T3", passage: "P2", num: 1, term: "palm oil", pos: "(n)", meaning: "dầu cọ", collocations: "palm oil production, palm oil plantation, palm oil industry", core: false },
+            { id: "T3-P2-2", test: "T3", passage: "P2", num: 2, term: "vegetable oil", pos: "(n)", meaning: "dầu thực vật", collocations: "vegetable oil blend, refined vegetable oil, cooking with vegetable oil", core: false },
+            { id: "T3-P2-3", test: "T3", passage: "P2", num: 3, term: "edible >< inedible", pos: "(adj)", meaning: "ăn được >< không ăn được", collocations: "", core: true },
+            { id: "T3-P2-4", test: "T3", passage: "P2", num: 4, term: "derive from", pos: "(v)", meaning: "bắt nguồn từ / được chiết xuất từ", collocations: "derive energy from, derive benefit from", core: true },
+            { id: "T3-P2-5", test: "T3", passage: "P2", num: 5, term: "attractive", pos: "(adj)", meaning: "hấp dẫn / thu hút", collocations: "", core: false },
+            { id: "T3-P2-6", test: "T3", passage: "P2", num: 6, term: "unique property → property", pos: "(n)", meaning: "đặc tính độc đáo → đặc tính / tài sản // quyền sở hữu", collocations: "chemical property, private property, property rights", core: true },
+            { id: "T3-P2-7", test: "T3", passage: "P2", num: 7, term: "solid", pos: "(adj)", meaning: "rắn / vững chắc", collocations: "solid structure, solid foundation", core: false },
+            { id: "T3-P2-8", test: "T3", passage: "P2", num: 8, term: "room temperature", pos: "(n)", meaning: "nhiệt độ phòng", collocations: "", core: false },
+            { id: "T3-P2-9", test: "T3", passage: "P2", num: 9, term: "preservation", pos: "(n)", meaning: "sự bảo tồn / giữ gìn", collocations: "food preservation, cultural preservation, preservation technique", core: true },
+            { id: "T3-P2-10", test: "T3", passage: "P2", num: 10, term: "packaged foods", pos: "(n)", meaning: "thực phẩm đóng gói", collocations: "", core: false },
+            { id: "T3-P2-11", test: "T3", passage: "P2", num: 11, term: "maximize", pos: "(v)", meaning: "tối đa hóa", collocations: "maximize profit, maximize efficiency, maximize output", core: true },
+            { id: "T3-P2-12", test: "T3", passage: "P2", num: 12, term: "devote → devoted to", pos: "(v → phr)", meaning: "cống hiến / dành → tận tâm / dành cho", collocations: "devote time to, devote energy to, be devoted to work/family", core: true },
+            { id: "T3-P2-13", test: "T3", passage: "P2", num: 13, term: "hectare", pos: "(n)", meaning: "hecta", collocations: "", core: false },
+            { id: "T3-P2-14", test: "T3", passage: "P2", num: 14, term: "cropland", pos: "(n)", meaning: "đất trồng trọt / đất canh tác", collocations: "", core: false },
+            { id: "T3-P2-15", test: "T3", passage: "P2", num: 15, term: "account for", pos: "(v)", meaning: "chiếm / giải thích cho", collocations: "account for 50% of, account for growth", core: true },
+            { id: "T3-P2-16", test: "T3", passage: "P2", num: 16, term: "triple", pos: "(v)", meaning: "tăng gấp ba lần", collocations: "", core: false },
+            { id: "T3-P2-17", test: "T3", passage: "P2", num: 17, term: "multiple", pos: "(adj)", meaning: "nhiều / đa dạng", collocations: "multiple reasons (n): nhiều lý do khác nhau", core: true },
+            { id: "T3-P2-18", test: "T3", passage: "P2", num: 18, term: "conservationist", pos: "(n)", meaning: "nhà bảo tồn thiên nhiên (phân biệt với conversation: cuộc trò chuyện)", collocations: "", core: false },
+            { id: "T3-P2-19", test: "T3", passage: "P2", num: 19, term: "spread", pos: "(n)", meaning: "sự lan rộng / truyền bá", collocations: "the rapid spread", core: false },
+            { id: "T3-P2-20", test: "T3", passage: "P2", num: 20, term: "plantation", pos: "(n)", meaning: "đồn điền / trang trại trồng cây công nghiệp", collocations: "", core: false },
+            { id: "T3-P2-21", test: "T3", passage: "P2", num: 21, term: "a major concern", pos: "(n)", meaning: "mối quan ngại lớn", collocations: "", core: true },
+            { id: "T3-P2-22", test: "T3", passage: "P2", num: 22, term: "countless", pos: "(adj)", meaning: "vô số / không đếm xuể", collocations: "", core: false },
+            { id: "T3-P2-23", test: "T3", passage: "P2", num: 23, term: "habitat destruction", pos: "(n)", meaning: "sự phá hủy môi trường sống", collocations: "", core: true },
+            { id: "T3-P2-24", test: "T3", passage: "P2", num: 24, term: "dwindle", pos: "(v)", meaning: "giảm dần / thu nhỏ lại", collocations: "dwindling species population", core: true },
+            { id: "T3-P2-25", test: "T3", passage: "P2", num: 25, term: "monoculture", pos: "(n)", meaning: "độc canh / trồng một loại cây duy nhất", collocations: "", core: false },
+            { id: "T3-P2-26", test: "T3", passage: "P2", num: 26, term: "orangutan", pos: "(n)", meaning: "đười ươi", collocations: "", core: false },
+            { id: "T3-P2-27", test: "T3", passage: "P2", num: 27, term: "fauna", pos: "(n)", meaning: "hệ động vật", collocations: "", core: false },
+            { id: "T3-P2-28", test: "T3", passage: "P2", num: 28, term: "suffer from", pos: "(phr)", meaning: "chịu đựng / bị ảnh hưởng", collocations: "suffer from deforestation, suffer from disease", core: true },
+            { id: "T3-P2-29", test: "T3", passage: "P2", num: 29, term: "unstoppable", pos: "(adj)", meaning: "không thể ngăn cản được", collocations: "", core: false },
+            { id: "T3-P2-30", test: "T3", passage: "P2", num: 30, term: "global biodiversity", pos: "(n)", meaning: "đa dạng sinh học toàn cầu", collocations: "", core: true },
+            { id: "T3-P2-31", test: "T3", passage: "P2", num: 31, term: "declare", pos: "(v)", meaning: "tuyên bố / công bố", collocations: "", core: false },
+            { id: "T3-P2-32", test: "T3", passage: "P2", num: 32, term: "radical question", pos: "(n)", meaning: "câu hỏi mang tính triệt để / căn bản", collocations: "", core: false },
+            { id: "T3-P2-33", test: "T3", passage: "P2", num: 33, term: "boycott", pos: "(v, n)", meaning: "tẩy chay / cuộc tẩy chay", collocations: "boycott campaign, consumer boycott, boycott movement", core: true },
+            { id: "T3-P2-34", test: "T3", passage: "P2", num: 34, term: "entirely", pos: "(adv)", meaning: "hoàn toàn", collocations: "entirely dependent on, entirely responsible for", core: true },
+            { id: "T3-P2-35", test: "T3", passage: "P2", num: 35, term: "enemy", pos: "(n)", meaning: "kẻ thù", collocations: "", core: false },
+            { id: "T3-P2-36", test: "T3", passage: "P2", num: 36, term: "complexity", pos: "(n)", meaning: "sự phức tạp", collocations: "the complexity of the issue, increasing complexity", core: true },
+            { id: "T3-P2-37", test: "T3", passage: "P2", num: 37, term: "a nuanced story", pos: "(n)", meaning: "một câu chuyện nhiều góc nhìn tinh tế", collocations: "", core: true },
+            { id: "T3-P2-38", test: "T3", passage: "P2", num: 38, term: "a vital role", pos: "(n)", meaning: "vai trò thiết yếu / quan trọng", collocations: "", core: true },
+            { id: "T3-P2-39", test: "T3", passage: "P2", num: 39, term: "lift someone out of poverty", pos: "(phr)", meaning: "giúp ai đó thoát nghèo", collocations: "", core: true },
+            { id: "T3-P2-40", test: "T3", passage: "P2", num: 40, term: "desirable >< undesirable", pos: "(adj)", meaning: "đáng mong muốn >< không mong muốn", collocations: "", core: true },
+            { id: "T3-P2-41", test: "T3", passage: "P2", num: 41, term: "eliminate", pos: "(v)", meaning: "loại bỏ / xóa bỏ", collocations: "eliminate waste, eliminate risk, eliminate poverty", core: true },
+            { id: "T3-P2-42", test: "T3", passage: "P2", num: 42, term: "supply chain", pos: "(n)", meaning: "chuỗi cung ứng", collocations: "", core: true },
+            { id: "T3-P2-43", test: "T3", passage: "P2", num: 43, term: "livelihood", pos: "(n)", meaning: "kế sinh nhai / sinh kế", collocations: "earn a livelihood, sustainable livelihood", core: true },
+            { id: "T3-P2-44", test: "T3", passage: "P2", num: 44, term: "strike a balance → utilitarian", pos: "(phr → adj)", meaning: "đạt được sự cân bằng → thực dụng / thiết thực", collocations: "strike a utilitarian balance, utilitarian approach/design", core: true },
+            { id: "T3-P2-45", test: "T3", passage: "P2", num: 45, term: "X has become a serious bone of contention", pos: "(phr)", meaning: "X đã trở thành vấn đề gây tranh cãi lớn", collocations: "", core: true },
+            { id: "T3-P2-46", test: "T3", passage: "P2", num: 46, term: "straightforward", pos: "(adj)", meaning: "đơn giản / thẳng thắn", collocations: "straightforward solution, straightforward explanation", core: true },
+            { id: "T3-P2-47", test: "T3", passage: "P2", num: 47, term: "soybean", pos: "(n)", meaning: "đậu nành", collocations: "", core: false },
+            { id: "T3-P2-48", test: "T3", passage: "P2", num: 48, term: "rapeseed", pos: "(n)", meaning: "hạt cải dầu", collocations: "", core: false },
+            { id: "T3-P2-49", test: "T3", passage: "P2", num: 49, term: "immense", pos: "(adj)", meaning: "to lớn / khổng lồ", collocations: "immense impact, immense value", core: true },
+            { id: "T3-P2-50", test: "T3", passage: "P2", num: 50, term: "predominantly", pos: "(adv)", meaning: "chủ yếu / phần lớn", collocations: "predominantly agricultural, predominantly used for", core: true },
+            { id: "T3-P2-51", test: "T3", passage: "P2", num: 51, term: "profitable", pos: "(adj)", meaning: "có lợi nhuận / sinh lời", collocations: "profitable business, profitable market", core: true },
+            { id: "T3-P2-52", test: "T3", passage: "P2", num: 52, term: "ecological benefit", pos: "(n)", meaning: "lợi ích sinh thái", collocations: "", core: true },
+            { id: "T3-P2-53", test: "T3", passage: "P2", num: 53, term: "carbon emission", pos: "(n)", meaning: "khí thải carbon", collocations: "", core: true },
+            { id: "T3-P2-54", test: "T3", passage: "P2", num: 54, term: "sequester", pos: "(v)", meaning: "cô lập / hấp thụ", collocations: "sequester carbon, sequester property", core: false },
+            { id: "T3-P2-55", test: "T3", passage: "P2", num: 55, term: "transparent → transparency", pos: "(adj → n)", meaning: "minh bạch / trong suốt → tính minh bạch", collocations: "transparent process/system, increase/promote transparency", core: true },
+            { id: "T3-P2-56", test: "T3", passage: "P2", num: 56, term: "insist", pos: "(v)", meaning: "khăng khăng / nhấn mạnh", collocations: "insist on doing something, insist that…", core: false },
+            { id: "T3-P2-57", test: "T3", passage: "P2", num: 57, term: "virgin forest clearing", pos: "(n)", meaning: "việc chặt phá rừng nguyên sinh", collocations: "", core: false },
+            { id: "T3-P2-58", test: "T3", passage: "P2", num: 58, term: "assessment", pos: "(n)", meaning: "sự đánh giá", collocations: "environmental assessment, performance assessment", core: true },
+            { id: "T3-P2-59", test: "T3", passage: "P2", num: 59, term: "equivalent to something", pos: "(adj)", meaning: "tương đương với cái gì đó", collocations: "", core: true },
+            { id: "T3-P2-60", test: "T3", passage: "P2", num: 60, term: "sterile", pos: "(adj)", meaning: "cằn cỗi / vô trùng", collocations: "", core: false },
+            { id: "T3-P2-61", test: "T3", passage: "P2", num: 61, term: "amphibian", pos: "(n)", meaning: "động vật lưỡng cư", collocations: "", core: false },
+            { id: "T3-P2-62", test: "T3", passage: "P2", num: 62, term: "economic justification", pos: "(n)", meaning: "lý do chính đáng về kinh tế", collocations: "", core: true },
+
+            // =====================================================================
+            // TEST 3 — PASSAGE 3: Building the Skyline (64)
+            // =====================================================================
+            { id: "T3-P3-1", test: "T3", passage: "P3", num: 1, term: "skyscraper", pos: "(n)", meaning: "tòa nhà chọc trời", collocations: "", core: false },
+            { id: "T3-P3-2", test: "T3", passage: "P3", num: 2, term: "skyline", pos: "(n)", meaning: "đường chân trời (hình ảnh các tòa nhà hiện lên ở xa)", collocations: "", core: false },
+            { id: "T3-P3-3", test: "T3", passage: "P3", num: 3, term: "detailed", pos: "(adj)", meaning: "chi tiết", collocations: "a detailed history", core: false },
+            { id: "T3-P3-4", test: "T3", passage: "P3", num: 4, term: "cluster", pos: "(n, v)", meaning: "cụm / tập hợp lại", collocations: "a cluster of trees, a cluster of stars", core: true },
+            { id: "T3-P3-5", test: "T3", passage: "P3", num: 5, term: "firm", pos: "(adj, n)", meaning: "chắc chắn / công ty", collocations: "", core: false },
+            { id: "T3-P3-6", test: "T3", passage: "P3", num: 6, term: "primary → primarily", pos: "(adj → adv)", meaning: "chính, chủ yếu → chủ yếu là", collocations: "", core: true },
+            { id: "T3-P3-7", test: "T3", passage: "P3", num: 7, term: "compile → compilation", pos: "(v → n)", meaning: "biên soạn → sự biên soạn", collocations: "", core: true },
+            { id: "T3-P3-8", test: "T3", passage: "P3", num: 8, term: "urban development", pos: "(n)", meaning: "phát triển đô thị", collocations: "urban expansion, urban sprawl", core: true },
+            { id: "T3-P3-9", test: "T3", passage: "P3", num: 9, term: "somewhat", pos: "(adv)", meaning: "phần nào đó", collocations: "", core: true },
+            { id: "T3-P3-10", test: "T3", passage: "P3", num: 10, term: "incorporate → incorporation", pos: "(v → n)", meaning: "kết hợp, sát nhập → sự kết hợp", collocations: "", core: true },
+            { id: "T3-P3-11", test: "T3", passage: "P3", num: 11, term: "give an account of something", pos: "(phr)", meaning: "giải thích hoặc mô tả chi tiết điều gì đó", collocations: "", core: true },
+            { id: "T3-P3-12", test: "T3", passage: "P3", num: 12, term: "subterranean", pos: "(adj)", meaning: "ở dưới lòng đất", collocations: "", core: false },
+            { id: "T3-P3-13", test: "T3", passage: "P3", num: 13, term: "subsoil", pos: "(n)", meaning: "lớp đất bên dưới", collocations: "", core: false },
+            { id: "T3-P3-14", test: "T3", passage: "P3", num: 14, term: "residence", pos: "(n)", meaning: "nơi cư trú", collocations: "", core: false },
+            { id: "T3-P3-15", test: "T3", passage: "P3", num: 15, term: "vice-president", pos: "(n)", meaning: "phó chủ tịch", collocations: "", core: false },
+            { id: "T3-P3-16", test: "T3", passage: "P3", num: 16, term: "legend → legendary", pos: "(n → adj)", meaning: "huyền thoại → thuộc về huyền thoại", collocations: "", core: false },
+            { id: "T3-P3-17", test: "T3", passage: "P3", num: 17, term: "Civil War (1861-1865)", pos: "(n)", meaning: "Nội chiến Hoa Kỳ giai đoạn 1861-1865", collocations: "", core: false },
+            { id: "T3-P3-18", test: "T3", passage: "P3", num: 18, term: "implement → implementation", pos: "(v → n)", meaning: "thi hành, thực hiện → sự thi hành", collocations: "", core: true },
+            { id: "T3-P3-19", test: "T3", passage: "P3", num: 19, term: "grid system", pos: "(n)", meaning: "hệ thống lưới (đường phố theo kiểu ô bàn cờ)", collocations: "", core: false },
+            { id: "T3-P3-20", test: "T3", passage: "P3", num: 20, term: "informative", pos: "(adj)", meaning: "cung cấp nhiều thông tin", collocations: "", core: false },
+            { id: "T3-P3-21", test: "T3", passage: "P3", num: 21, term: "well-researched", pos: "(adj)", meaning: "nghiên cứu kỹ lưỡng", collocations: "", core: true },
+            { id: "T3-P3-22", test: "T3", passage: "P3", num: 22, term: "set the stage for something", pos: "(phr)", meaning: "chuẩn bị cho điều gì xảy ra", collocations: "", core: true },
+            { id: "T3-P3-23", test: "T3", passage: "P3", num: 23, term: "economic analysis", pos: "(n)", meaning: "phân tích kinh tế", collocations: "", core: true },
+            { id: "T3-P3-24", test: "T3", passage: "P3", num: 24, term: "expand upon something", pos: "(phr)", meaning: "phát triển chi tiết hơn về điều gì", collocations: "", core: true },
+            { id: "T3-P3-25", test: "T3", passage: "P3", num: 25, term: "claim", pos: "(n, v)", meaning: "lời tuyên bố / tuyên bố", collocations: "", core: true },
+            { id: "T3-P3-26", test: "T3", passage: "P3", num: 26, term: "tenement", pos: "(n)", meaning: "nhà tập thể cũ, thường xuống cấp", collocations: "", core: false },
+            { id: "T3-P3-27", test: "T3", passage: "P3", num: 27, term: "neighborhood", pos: "(n)", meaning: "khu dân cư", collocations: "", core: false },
+            { id: "T3-P3-28", test: "T3", passage: "P3", num: 28, term: "slum", pos: "(n)", meaning: "khu ổ chuột", collocations: "slum clearance", core: false },
+            { id: "T3-P3-29", test: "T3", passage: "P3", num: 29, term: "bedrock", pos: "(n)", meaning: "lớp đá nền", collocations: "", core: false },
+            { id: "T3-P3-30", test: "T3", passage: "P3", num: 30, term: "fraction", pos: "(n)", meaning: "phần nhỏ", collocations: "a small fraction", core: true },
+            { id: "T3-P3-31", test: "T3", passage: "P3", num: 31, term: "at first glance", pos: "(phr)", meaning: "thoạt nhìn", collocations: "", core: true },
+            { id: "T3-P3-32", test: "T3", passage: "P3", num: 32, term: "foundation", pos: "(n)", meaning: "nền móng", collocations: "", core: false },
+            { id: "T3-P3-33", test: "T3", passage: "P3", num: 33, term: "immigration", pos: "(n)", meaning: "sự nhập cư", collocations: "", core: false },
+            { id: "T3-P3-34", test: "T3", passage: "P3", num: 34, term: "enclave", pos: "(v)", meaning: "bao quanh / tách biệt", collocations: "", core: false },
+            { id: "T3-P3-35", test: "T3", passage: "P3", num: 35, term: "amenity", pos: "(n)", meaning: "tiện nghi", collocations: "", core: true },
+            { id: "T3-P3-36", test: "T3", passage: "P3", num: 36, term: "waterfront", pos: "(n)", meaning: "khu vực ven sông, biển", collocations: "", core: false },
+            { id: "T3-P3-37", test: "T3", passage: "P3", num: 37, term: "border", pos: "(v, n)", meaning: "giáp ranh / biên giới", collocations: "", core: false },
+            { id: "T3-P3-38", test: "T3", passage: "P3", num: 38, term: "distinguish", pos: "(v)", meaning: "phân biệt", collocations: "", core: true },
+            { id: "T3-P3-39", test: "T3", passage: "P3", num: 39, term: "engineering height", pos: "(n)", meaning: "chiều cao kỹ thuật (được công nhận bởi các kỹ sư xây dựng)", collocations: "", core: false },
+            { id: "T3-P3-40", test: "T3", passage: "P3", num: 40, term: "at a given time", pos: "(phr)", meaning: "tại một thời điểm nhất định", collocations: "", core: true },
+            { id: "T3-P3-41", test: "T3", passage: "P3", num: 41, term: "efficient", pos: "(adj)", meaning: "hiệu quả", collocations: "", core: false },
+            { id: "T3-P3-42", test: "T3", passage: "P3", num: 42, term: "Return on Investment (ROI)", pos: "(n)", meaning: "tỷ suất lợi nhuận trên đầu tư", collocations: "", core: false },
+            { id: "T3-P3-43", test: "T3", passage: "P3", num: 43, term: "technological advances", pos: "(n)", meaning: "tiến bộ công nghệ", collocations: "", core: true },
+            { id: "T3-P3-44", test: "T3", passage: "P3", num: 44, term: "skeletal frame", pos: "(n)", meaning: "khung xương (cấu trúc chịu lực chính của tòa nhà cao tầng)", collocations: "", core: false },
+            { id: "T3-P3-45", test: "T3", passage: "P3", num: 45, term: "load-bearing", pos: "(adj)", meaning: "chịu lực (liên quan đến cấu trúc chịu lực của tòa nhà)", collocations: "", core: false },
+            { id: "T3-P3-46", test: "T3", passage: "P3", num: 46, term: "usable", pos: "(adj)", meaning: "có thể sử dụng được", collocations: "", core: false },
+            { id: "T3-P3-47", test: "T3", passage: "P3", num: 47, term: "footage", pos: "(n)", meaning: "diện tích (thường tính bằng feet vuông)", collocations: "", core: false },
+            { id: "T3-P3-48", test: "T3", passage: "P3", num: 48, term: "availability", pos: "(n)", meaning: "tính sẵn có", collocations: "", core: true },
+            { id: "T3-P3-49", test: "T3", passage: "P3", num: 49, term: "regression", pos: "(n)", meaning: "hồi quy (trong thống kê/phân tích)", collocations: "regression analysis", core: false },
+            { id: "T3-P3-50", test: "T3", passage: "P3", num: 50, term: "a general audience", pos: "(n)", meaning: "độc giả đại chúng (không chuyên môn)", collocations: "", core: true },
+            { id: "T3-P3-51", test: "T3", passage: "P3", num: 51, term: "absence", pos: "(n)", meaning: "sự vắng mặt", collocations: "", core: true },
+            { id: "T3-P3-52", test: "T3", passage: "P3", num: 52, term: "prohibitively", pos: "(adv)", meaning: "một cách quá mức", collocations: "prohibitively high, prohibitively expensive", core: true },
+            { id: "T3-P3-53", test: "T3", passage: "P3", num: 53, term: "caisson", pos: "(n)", meaning: "hầm chìm (kỹ thuật xây móng dưới nước – dùng để chống nước thấm vào khi đào móng sâu dưới mực nước ngầm)", collocations: "", core: false },
+            { id: "T3-P3-54", test: "T3", passage: "P3", num: 54, term: "considerable = significant", pos: "(adj)", meaning: "đáng kể", collocations: "", core: true },
+            { id: "T3-P3-55", test: "T3", passage: "P3", num: 55, term: "water table", pos: "(n)", meaning: "mực nước ngầm", collocations: "", core: false },
+            { id: "T3-P3-56", test: "T3", passage: "P3", num: 56, term: "empirical research paper", pos: "(n)", meaning: "bài nghiên cứu thực nghiệm (dựa trên dữ liệu thực tế)", collocations: "", core: false },
+            { id: "T3-P3-57", test: "T3", passage: "P3", num: 57, term: "lengthy", pos: "(adj)", meaning: "dài dòng", collocations: "lengthy discussion", core: false },
+            { id: "T3-P3-58", test: "T3", passage: "P3", num: 58, term: "primary explanation", pos: "(n)", meaning: "giải thích chính", collocations: "", core: true },
+            { id: "T3-P3-59", test: "T3", passage: "P3", num: 59, term: "financing", pos: "(n)", meaning: "tài trợ, cấp vốn", collocations: "", core: true },
+            { id: "T3-P3-60", test: "T3", passage: "P3", num: 60, term: "exuberance", pos: "(n)", meaning: "sự hồ hởi, phấn khích (thường là quá mức)", collocations: "", core: false },
+            { id: "T3-P3-61", test: "T3", passage: "P3", num: 61, term: "viable → viability", pos: "(adj → n)", meaning: "khả thi → tính khả thi", collocations: "", core: true },
+            { id: "T3-P3-62", test: "T3", passage: "P3", num: 62, term: "supply and demand", pos: "(phr)", meaning: "cung và cầu", collocations: "", core: true },
+            { id: "T3-P3-63", test: "T3", passage: "P3", num: 63, term: "a primary cause", pos: "(n)", meaning: "nguyên nhân chính", collocations: "", core: true },
+            { id: "T3-P3-64", test: "T3", passage: "P3", num: 64, term: "epilogue", pos: "(n)", meaning: "phần kết, đoạn cuối (trong sách, báo cáo hoặc kịch)", collocations: "", core: false },
+
+            // =====================================================================
+            // TEST 4 — PASSAGE 1: Bats to the rescue (57)
+            // =====================================================================
+            { id: "T4-P1-1", test: "T4", passage: "P1", num: 1, term: "rescue", pos: "(n, v)", meaning: "(n) sự giải cứu / (v) cứu thoát", collocations: "rescue mission, rescue team", core: false },
+            { id: "T4-P1-2", test: "T4", passage: "P1", num: 2, term: "relation", pos: "(n)", meaning: "mối quan hệ / mối liên kết (giữa hai sự vật)", collocations: "", core: false },
+            { id: "T4-P1-3", test: "T4", passage: "P1", num: 3, term: "conservation", pos: "(n)", meaning: "sự bảo tồn (thường dùng cho môi trường, tài nguyên)", collocations: "wildlife conservation, nature conservation", core: true },
+            { id: "T4-P1-4", test: "T4", passage: "P1", num: 4, term: "conservationist", pos: "(n)", meaning: "nhà bảo tồn (người bảo vệ thiên nhiên)", collocations: "", core: false },
+            { id: "T4-P1-5", test: "T4", passage: "P1", num: 5, term: "strain", pos: "(v, n)", meaning: "(v) gây căng thẳng / làm mệt mỏi / (n) sự căng thẳng / chủng loại sinh vật", collocations: "economic strain", core: true },
+            { id: "T4-P1-6", test: "T4", passage: "P1", num: 6, term: "destruction", pos: "(n)", meaning: "sự phá hủy", collocations: "environmental destruction, habitat destruction", core: true },
+            { id: "T4-P1-7", test: "T4", passage: "P1", num: 7, term: "be fuelled by something", pos: "(phr)", meaning: "bị thúc đẩy bởi / được cung cấp năng lượng bởi", collocations: "", core: true },
+            { id: "T4-P1-8", test: "T4", passage: "P1", num: 8, term: "cultivate", pos: "(v)", meaning: "canh tác / nuôi dưỡng (kỹ năng, thái độ)", collocations: "cultivate land, cultivate a habit", core: true },
+            { id: "T4-P1-9", test: "T4", passage: "P1", num: 9, term: "cultivation", pos: "(n)", meaning: "sự trồng trọt / sự phát triển", collocations: "rice cultivation, cultivation of skills", core: true },
+            { id: "T4-P1-10", test: "T4", passage: "P1", num: 10, term: "staple crop", pos: "(n)", meaning: "cây lương thực chính", collocations: "rice, maize and wheat are common staple crops", core: true },
+            { id: "T4-P1-11", test: "T4", passage: "P1", num: 11, term: "insect pest", pos: "(n)", meaning: "côn trùng gây hại", collocations: "", core: false },
+            { id: "T4-P1-12", test: "T4", passage: "P1", num: 12, term: "subsistence", pos: "(n)", meaning: "sự sinh tồn / mức sống tối thiểu", collocations: "subsistence farming = canh tác tự cung tự cấp", core: true },
+            { id: "T4-P1-13", test: "T4", passage: "P1", num: 13, term: "devastate", pos: "(v)", meaning: "tàn phá / gây sốc mạnh", collocations: "be devastated by floods / news", core: true },
+            { id: "T4-P1-14", test: "T4", passage: "P1", num: 14, term: "biodiversity loss", pos: "(n)", meaning: "sự mất đa dạng sinh học", collocations: "", core: true },
+            { id: "T4-P1-15", test: "T4", passage: "P1", num: 15, term: "insectivorous", pos: "(adj)", meaning: "ăn côn trùng", collocations: "", core: false },
+            { id: "T4-P1-16", test: "T4", passage: "P1", num: 16, term: "thrive", pos: "(v)", meaning: "phát triển mạnh / thành công", collocations: "thrive in a new environment", core: true },
+            { id: "T4-P1-17", test: "T4", passage: "P1", num: 17, term: "implication", pos: "(n)", meaning: "hàm ý / hệ quả", collocations: "have serious implications for…, important implication", core: true },
+            { id: "T4-P1-18", test: "T4", passage: "P1", num: 18, term: "zoologist", pos: "(n)", meaning: "nhà động vật học", collocations: "", core: false },
+            { id: "T4-P1-19", test: "T4", passage: "P1", num: 19, term: "passionate about", pos: "(adj)", meaning: "đam mê về", collocations: "be passionate about wildlife", core: false },
+            { id: "T4-P1-20", test: "T4", passage: "P1", num: 20, term: "feast on something", pos: "(v)", meaning: "ăn ngấu nghiến / ăn nhiều thứ gì đó", collocations: "", core: false },
+            { id: "T4-P1-21", test: "T4", passage: "P1", num: 21, term: "plague", pos: "(n)", meaning: "bệnh dịch / tai họa", collocations: "", core: false },
+            { id: "T4-P1-22", test: "T4", passage: "P1", num: 22, term: "ease", pos: "(v)", meaning: "làm dịu đi / giảm nhẹ", collocations: "ease the burden, ease the pain", core: true },
+            { id: "T4-P1-23", test: "T4", passage: "P1", num: 23, term: "financial pressure", pos: "(n)", meaning: "áp lực tài chính", collocations: "", core: true },
+            { id: "T4-P1-24", test: "T4", passage: "P1", num: 24, term: "indigenous", pos: "(adj)", meaning: "bản địa / thuộc về nơi đó", collocations: "indigenous species, indigenous people", core: true },
+            { id: "T4-P1-25", test: "T4", passage: "P1", num: 25, term: "take advantage of something", pos: "(v)", meaning: "tận dụng điều gì", collocations: "", core: true },
+            { id: "T4-P1-26", test: "T4", passage: "P1", num: 26, term: "swarming", pos: "(adj, gerund)", meaning: "kết thành đàn, tụ lại", collocations: "", core: false },
+            { id: "T4-P1-27", test: "T4", passage: "P1", num: 27, term: "long-fingered bat", pos: "(n)", meaning: "dơi ngón tay dài", collocations: "", core: false },
+            { id: "T4-P1-28", test: "T4", passage: "P1", num: 28, term: "the malagasy white-bellied free-tailed bat", pos: "(n)", meaning: "loài dơi đuôi tự do bụng trắng Madagascar", collocations: "", core: false },
+            { id: "T4-P1-29", test: "T4", passage: "P1", num: 29, term: "wrinkle-lipped bat", pos: "(n)", meaning: "dơi môi nhăn", collocations: "", core: false },
+            { id: "T4-P1-30", test: "T4", passage: "P1", num: 30, term: "suppressor", pos: "(n)", meaning: "chất/người làm suy yếu / ngăn chặn", collocations: "", core: false },
+            { id: "T4-P1-31", test: "T4", passage: "P1", num: 31, term: "caterpillar", pos: "(n)", meaning: "sâu bướm", collocations: "", core: false },
+            { id: "T4-P1-32", test: "T4", passage: "P1", num: 32, term: "grass webworm", pos: "(n)", meaning: "sâu lưới cỏ (sâu ăn hại cỏ)", collocations: "", core: false },
+            { id: "T4-P1-33", test: "T4", passage: "P1", num: 33, term: "state-of-the-art", pos: "(adj)", meaning: "hiện đại nhất / tiên tiến nhất", collocations: "state-of-the-art technology", core: true },
+            { id: "T4-P1-34", test: "T4", passage: "P1", num: 34, term: "barcoding technique", pos: "(n)", meaning: "kỹ thuật mã vạch (dùng nhận dạng sinh học)", collocations: "", core: false },
+            { id: "T4-P1-35", test: "T4", passage: "P1", num: 35, term: "dropping", pos: "(n)", meaning: "phân động vật", collocations: "", core: false },
+            { id: "T4-P1-36", test: "T4", passage: "P1", num: 36, term: "preferential", pos: "(adj)", meaning: "được ưu đãi / có sự thiên vị", collocations: "preferential treatment", core: false },
+            { id: "T4-P1-37", test: "T4", passage: "P1", num: 37, term: "forage", pos: "(v)", meaning: "kiếm ăn / tìm kiếm thức ăn", collocations: "", core: false },
+            { id: "T4-P1-38", test: "T4", passage: "P1", num: 38, term: "nutrient run-off", pos: "(n)", meaning: "hiện tượng phân bón, chất dinh dưỡng chảy tràn ra sông hồ", collocations: "", core: false },
+            { id: "T4-P1-39", test: "T4", passage: "P1", num: 39, term: "favor", pos: "(v)", meaning: "ưa thích / tạo điều kiện cho", collocations: "", core: false },
+            { id: "T4-P1-40", test: "T4", passage: "P1", num: 40, term: "the black twig borer", pos: "(n)", meaning: "mọt cành đen (gây hại cho cây cà phê)", collocations: "", core: false },
+            { id: "T4-P1-41", test: "T4", passage: "P1", num: 41, term: "the sugarcane cicada", pos: "(n)", meaning: "ve mía", collocations: "", core: false },
+            { id: "T4-P1-42", test: "T4", passage: "P1", num: 42, term: "the macadamia nut-borer", pos: "(n)", meaning: "sâu khoét hạt mắc ca", collocations: "", core: false },
+            { id: "T4-P1-43", test: "T4", passage: "P1", num: 43, term: "the sober tabby", pos: "(n)", meaning: "sâu bệnh gây hại trái cây họ cam chanh", collocations: "", core: false },
+            { id: "T4-P1-44", test: "T4", passage: "P1", num: 44, term: "effective → effectiveness", pos: "(adj → n)", meaning: "hiệu quả → tính hiệu quả", collocations: "an effective solution, measure the effectiveness of a program", core: true },
+            { id: "T4-P1-45", test: "T4", passage: "P1", num: 45, term: "stake", pos: "(n)", meaning: "cổ phần / lợi ích / rủi ro", collocations: "have a stake in something", core: true },
+            { id: "T4-P1-46", test: "T4", passage: "P1", num: 46, term: "be associated with something", pos: "(phr)", meaning: "có liên quan tới / gắn liền với", collocations: "", core: true },
+            { id: "T4-P1-47", test: "T4", passage: "P1", num: 47, term: "malaria", pos: "(n)", meaning: "bệnh sốt rét", collocations: "", core: false },
+            { id: "T4-P1-48", test: "T4", passage: "P1", num: 48, term: "elephantiasis", pos: "(n)", meaning: "bệnh phù chân voi", collocations: "", core: false },
+            { id: "T4-P1-49", test: "T4", passage: "P1", num: 49, term: "blackflies", pos: "(n)", meaning: "ruồi đen", collocations: "", core: false },
+            { id: "T4-P1-50", test: "T4", passage: "P1", num: 50, term: "river blindness", pos: "(n)", meaning: "bệnh mù sông (gây ra bởi ấu trùng ký sinh)", collocations: "", core: false },
+            { id: "T4-P1-51", test: "T4", passage: "P1", num: 51, term: "scarce", pos: "(adj)", meaning: "khan hiếm", collocations: "resources are scarce", core: true },
+            { id: "T4-P1-52", test: "T4", passage: "P1", num: 52, term: "roost", pos: "(v)", meaning: "đậu (dành cho chim/dơi)", collocations: "", core: false },
+            { id: "T4-P1-53", test: "T4", passage: "P1", num: 53, term: "sacred", pos: "(adj)", meaning: "linh thiêng / thiêng liêng", collocations: "sacred places, sacred values, sacred caves (hang động linh thiêng)", core: false },
+            { id: "T4-P1-54", test: "T4", passage: "P1", num: 54, term: "worlds", pos: "(n)", meaning: "thế giới / phạm vi", collocations: "natural world, business world", core: false },
+            { id: "T4-P1-55", test: "T4", passage: "P1", num: 55, term: "optimistic >< pessimistic", pos: "(adj)", meaning: "lạc quan >< bi quan", collocations: "", core: true },
+            { id: "T4-P1-56", test: "T4", passage: "P1", num: 56, term: "regeneration", pos: "(n)", meaning: "sự tái sinh / phục hồi", collocations: "", core: true },
+            { id: "T4-P1-57", test: "T4", passage: "P1", num: 57, term: "modify → modification", pos: "(v → n)", meaning: "chỉnh sửa / thay đổi → sự sửa đổi", collocations: "make a slight modification", core: true },
+
+            // =====================================================================
+            // TEST 4 — PASSAGE 2: Does education fuel economic growth? (66)
+            // =====================================================================
+            { id: "T4-P2-1", test: "T4", passage: "P2", num: 1, term: "fuel", pos: "(v)", meaning: "kích thích / thúc đẩy / làm tăng", collocations: "", core: true },
+            { id: "T4-P2-2", test: "T4", passage: "P2", num: 2, term: "economic growth", pos: "(n)", meaning: "tăng trưởng kinh tế", collocations: "", core: true },
+            { id: "T4-P2-3", test: "T4", passage: "P2", num: 3, term: "database", pos: "(n)", meaning: "cơ sở dữ liệu", collocations: "", core: false },
+            { id: "T4-P2-4", test: "T4", passage: "P2", num: 4, term: "compile", pos: "(v)", meaning: "tổng hợp / biên soạn", collocations: "", core: true },
+            { id: "T4-P2-5", test: "T4", passage: "P2", num: 5, term: "court record", pos: "(n)", meaning: "hồ sơ tòa án", collocations: "", core: false },
+            { id: "T4-P2-6", test: "T4", passage: "P2", num: 6, term: "guild ledger", pos: "(n)", meaning: "sổ cái của phường hội", collocations: "", core: false },
+            { id: "T4-P2-7", test: "T4", passage: "P2", num: 7, term: "parish register", pos: "(n)", meaning: "sổ đăng ký giáo xứ", collocations: "", core: false },
+            { id: "T4-P2-8", test: "T4", passage: "P2", num: 8, term: "censuses", pos: "(n)", meaning: "các cuộc điều tra dân số", collocations: "village censuses (điều tra dân số làng)", core: false },
+            { id: "T4-P2-9", test: "T4", passage: "P2", num: 9, term: "tax list", pos: "(n)", meaning: "danh sách thuế", collocations: "", core: false },
+            { id: "T4-P2-10", test: "T4", passage: "P2", num: 10, term: "handwritten inventory", pos: "(n)", meaning: "bản kiểm kê viết tay", collocations: "", core: false },
+            { id: "T4-P2-11", test: "T4", passage: "P2", num: 11, term: "possess → possession", pos: "(v → n)", meaning: "sở hữu → tài sản / sự sở hữu", collocations: "material possession (tài sản vật chất)", core: true },
+            { id: "T4-P2-12", test: "T4", passage: "P2", num: 12, term: "belonging", pos: "(n)", meaning: "đồ đạc cá nhân", collocations: "", core: false },
+            { id: "T4-P2-13", test: "T4", passage: "P2", num: 13, term: "archive", pos: "(n)", meaning: "kho lưu trữ", collocations: "", core: false },
+            { id: "T4-P2-14", test: "T4", passage: "P2", num: 14, term: "conundrum", pos: "(n)", meaning: "vấn đề nan giải", collocations: "", core: true },
+            { id: "T4-P2-15", test: "T4", passage: "P2", num: 15, term: "a casual link", pos: "(n)", meaning: "mối liên hệ tình cờ", collocations: "", core: true },
+            { id: "T4-P2-16", test: "T4", passage: "P2", num: 16, term: "puzzle", pos: "(v, n)", meaning: "(v) gây bối rối / (n) điều khó hiểu", collocations: "", core: false },
+            { id: "T4-P2-17", test: "T4", passage: "P2", num: 17, term: "economist", pos: "(n)", meaning: "nhà kinh tế học", collocations: "", core: false },
+            { id: "T4-P2-18", test: "T4", passage: "P2", num: 18, term: "productively", pos: "(adv)", meaning: "một cách hiệu quả", collocations: "", core: false },
+            { id: "T4-P2-19", test: "T4", passage: "P2", num: 19, term: "literacy rate", pos: "(n)", meaning: "tỷ lệ biết chữ", collocations: "", core: true },
+            { id: "T4-P2-20", test: "T4", passage: "P2", num: 20, term: "industrialize → industrialization", pos: "(v → n)", meaning: "công nghiệp hóa → quá trình công nghiệp hóa", collocations: "", core: true },
+            { id: "T4-P2-21", test: "T4", passage: "P2", num: 21, term: "mediocre", pos: "(adj)", meaning: "tầm thường / trung bình", collocations: "mediocre literacy rate (tỷ lệ biết chữ trung bình)", core: true },
+            { id: "T4-P2-22", test: "T4", passage: "P2", num: 22, term: "struggle to do something", pos: "(v)", meaning: "chật vật để làm gì", collocations: "", core: true },
+            { id: "T4-P2-23", test: "T4", passage: "P2", num: 23, term: "analyse", pos: "(v)", meaning: "phân tích", collocations: "", core: false },
+            { id: "T4-P2-24", test: "T4", passage: "P2", num: 24, term: "worldly", pos: "(adj)", meaning: "thực dụng / thuộc vật chất", collocations: "worldly goods (của cải vật chất)", core: false },
+            { id: "T4-P2-25", test: "T4", passage: "P2", num: 25, term: "sewing machine", pos: "(n)", meaning: "máy may", collocations: "", core: false },
+            { id: "T4-P2-26", test: "T4", passage: "P2", num: 26, term: "marriage – remarriage", pos: "(n)", meaning: "kết hôn – tái hôn", collocations: "", core: false },
+            { id: "T4-P2-27", test: "T4", passage: "P2", num: 27, term: "scarlet bodice", pos: "(n)", meaning: "áo chẽn đỏ tươi", collocations: "", core: false },
+            { id: "T4-P2-28", test: "T4", passage: "P2", num: 28, term: "craft tool", pos: "(n)", meaning: "dụng cụ thủ công", collocations: "", core: false },
+            { id: "T4-P2-29", test: "T4", passage: "P2", num: 29, term: "slate", pos: "(n)", meaning: "bảng đá / bảng viết", collocations: "", core: false },
+            { id: "T4-P2-30", test: "T4", passage: "P2", num: 30, term: "numeracy level", pos: "(n)", meaning: "trình độ tính toán", collocations: "", core: false },
+            { id: "T4-P2-31", test: "T4", passage: "P2", num: 31, term: "stifle", pos: "(v)", meaning: "kìm hãm / bóp nghẹt", collocations: "stifle industry", core: true },
+            { id: "T4-P2-32", test: "T4", passage: "P2", num: 32, term: "presence", pos: "(n)", meaning: "sự hiện diện", collocations: "", core: false },
+            { id: "T4-P2-33", test: "T4", passage: "P2", num: 33, term: "enrolment", pos: "(n)", meaning: "sự ghi danh / nhập học", collocations: "", core: false },
+            { id: "T4-P2-34", test: "T4", passage: "P2", num: 34, term: "industrious → industriousness", pos: "(adj → n)", meaning: "siêng năng → sự chăm chỉ", collocations: "", core: true },
+            { id: "T4-P2-35", test: "T4", passage: "P2", num: 35, term: "demographic construction", pos: "(n)", meaning: "cấu trúc dân số", collocations: "", core: false },
+            { id: "T4-P2-36", test: "T4", passage: "P2", num: 36, term: "descendant", pos: "(n)", meaning: "hậu duệ", collocations: "", core: false },
+            { id: "T4-P2-37", test: "T4", passage: "P2", num: 37, term: "unfold", pos: "(v)", meaning: "hé lộ / diễn ra", collocations: "", core: true },
+            { id: "T4-P2-38", test: "T4", passage: "P2", num: 38, term: "chastise", pos: "(v)", meaning: "khiển trách", collocations: "", core: false },
+            { id: "T4-P2-39", test: "T4", passage: "P2", num: 39, term: "sermon", pos: "(n)", meaning: "bài giảng (nhà thờ)", collocations: "", core: false },
+            { id: "T4-P2-40", test: "T4", passage: "P2", num: 40, term: "spinster", pos: "(n)", meaning: "gái già chưa chồng", collocations: "", core: false },
+            { id: "T4-P2-41", test: "T4", passage: "P2", num: 41, term: "reprimand", pos: "(v)", meaning: "quở trách / khiển trách", collocations: "", core: false },
+            { id: "T4-P2-42", test: "T4", passage: "P2", num: 42, term: "weave", pos: "(v)", meaning: "dệt / đan", collocations: "", core: false },
+            { id: "T4-P2-43", test: "T4", passage: "P2", num: 43, term: "summon", pos: "(v)", meaning: "triệu tập", collocations: "", core: false },
+            { id: "T4-P2-44", test: "T4", passage: "P2", num: 44, term: "equivalent to something", pos: "(adj)", meaning: "tương đương với", collocations: "", core: true },
+            { id: "T4-P2-45", test: "T4", passage: "P2", num: 45, term: "pay a fine", pos: "(phr)", meaning: "nộp phạt", collocations: "", core: false },
+            { id: "T4-P2-46", test: "T4", passage: "P2", num: 46, term: "servant", pos: "(n)", meaning: "người hầu", collocations: "", core: false },
+            { id: "T4-P2-47", test: "T4", passage: "P2", num: 47, term: "defiance", pos: "(n)", meaning: "sự chống đối", collocations: "", core: false },
+            { id: "T4-P2-48", test: "T4", passage: "P2", num: 48, term: "labour market", pos: "(n)", meaning: "thị trường lao động", collocations: "", core: true },
+            { id: "T4-P2-49", test: "T4", passage: "P2", num: 49, term: "hold wealth constant", pos: "(phr)", meaning: "giữ mức tài sản không đổi", collocations: "", core: false },
+            { id: "T4-P2-50", test: "T4", passage: "P2", num: 50, term: "adoption", pos: "(n)", meaning: "sự áp dụng", collocations: "the adoption of industrial innovation", core: true },
+            { id: "T4-P2-51", test: "T4", passage: "P2", num: 51, term: "a tipping point", pos: "(n)", meaning: "điểm bùng phát", collocations: "", core: true },
+            { id: "T4-P2-52", test: "T4", passage: "P2", num: 52, term: "guild association", pos: "(n)", meaning: "hiệp hội phường hội", collocations: "", core: false },
+            { id: "T4-P2-53", test: "T4", passage: "P2", num: 53, term: "undermine", pos: "(v)", meaning: "làm suy yếu", collocations: "", core: true },
+            { id: "T4-P2-54", test: "T4", passage: "P2", num: 54, term: "resist change", pos: "(phr)", meaning: "chống lại thay đổi", collocations: "", core: true },
+            { id: "T4-P2-55", test: "T4", passage: "P2", num: 55, term: "barrier", pos: "(n)", meaning: "rào cản", collocations: "", core: true },
+            { id: "T4-P2-56", test: "T4", passage: "P2", num: 56, term: "restriction", pos: "(n)", meaning: "sự hạn chế", collocations: "", core: true },
+            { id: "T4-P2-57", test: "T4", passage: "P2", num: 57, term: "fail to deliver economic growth", pos: "(phr)", meaning: "không tạo ra tăng trưởng kinh tế", collocations: "", core: true },
+            { id: "T4-P2-58", test: "T4", passage: "P2", num: 58, term: "economic institution", pos: "(n)", meaning: "thể chế kinh tế", collocations: "", core: true },
+            { id: "T4-P2-59", test: "T4", passage: "P2", num: 59, term: "fairly consistent income", pos: "(n)", meaning: "thu nhập khá ổn định", collocations: "", core: false },
+            { id: "T4-P2-60", test: "T4", passage: "P2", num: 60, term: "refusal", pos: "(n)", meaning: "sự từ chối", collocations: "", core: false },
+            { id: "T4-P2-61", test: "T4", passage: "P2", num: 61, term: "obey an order", pos: "(phr)", meaning: "tuân theo mệnh lệnh", collocations: "", core: false },
+            { id: "T4-P2-62", test: "T4", passage: "P2", num: 62, term: "shed light on something", pos: "(phr)", meaning: "làm sáng tỏ", collocations: "", core: true },
+            { id: "T4-P2-63", test: "T4", passage: "P2", num: 63, term: "predominant", pos: "(adj)", meaning: "chiếm ưu thế", collocations: "", core: true },
+            { id: "T4-P2-64", test: "T4", passage: "P2", num: 64, term: "threaten", pos: "(v)", meaning: "đe dọa", collocations: "", core: false },
+            { id: "T4-P2-65", test: "T4", passage: "P2", num: 65, term: "merchant", pos: "(n)", meaning: "thương nhân", collocations: "", core: false },
+            { id: "T4-P2-66", test: "T4", passage: "P2", num: 66, term: "guild", pos: "(n)", meaning: "phường hội", collocations: "", core: false },
+
+            // =====================================================================
+            // TEST 4 — PASSAGE 3: Timur Gareyev - blindfold chess champion (43)
+            // =====================================================================
+            { id: "T4-P3-1", test: "T4", passage: "P3", num: 1, term: "opponent", pos: "(n)", meaning: "đối thủ", collocations: "", core: true },
+            { id: "T4-P3-2", test: "T4", passage: "P3", num: 2, term: "challenger", pos: "(n)", meaning: "người thách đấu / người thách thức", collocations: "title challenger (người thách thức ngôi vô địch)", core: false },
+            { id: "T4-P3-3", test: "T4", passage: "P3", num: 3, term: "blindfold", pos: "(v)", meaning: "bịt mắt", collocations: "", core: false },
+            { id: "T4-P3-4", test: "T4", passage: "P3", num: 4, term: "set a high bar", pos: "(phr)", meaning: "đặt ra tiêu chuẩn rất cao", collocations: "", core: true },
+            { id: "T4-P3-5", test: "T4", passage: "P3", num: 5, term: "performance", pos: "(n)", meaning: "màn trình diễn / thành tích", collocations: "academic performance (thành tích học tập)", core: true },
+            { id: "T4-P3-6", test: "T4", passage: "P3", num: 6, term: "rarefied", pos: "(adj)", meaning: "hiếm có / thuộc tầng lớp tinh hoa", collocations: "rarefied atmosphere (môi trường tinh hoa)", core: true },
+            { id: "T4-P3-7", test: "T4", passage: "P3", num: 7, term: "get someone's kick from", pos: "(phr)", meaning: "thích thú / khoái cái gì đó", collocations: "get a kick from watching sports", core: false },
+            { id: "T4-P3-8", test: "T4", passage: "P3", num: 8, term: "BASE jumping", pos: "(n)", meaning: "nhảy mạo hiểm từ tòa nhà/cầu/vách núi bằng dù", collocations: "", core: false },
+            { id: "T4-P3-9", test: "T4", passage: "P3", num: 9, term: "marathon", pos: "(n)", meaning: "cuộc thi chạy marathon / hoạt động kéo dài, mệt mỏi", collocations: "a marathon meeting", core: false },
+            { id: "T4-P3-10", test: "T4", passage: "P3", num: 10, term: "simultaneously → simultaneous", pos: "(adv → adj)", meaning: "đồng thời → xảy ra đồng thời", collocations: "", core: true },
+            { id: "T4-P3-11", test: "T4", passage: "P3", num: 11, term: "prowess", pos: "(n)", meaning: "tài năng vượt trội / kỹ năng xuất sắc", collocations: "athletic prowess (tài năng thể thao)", core: true },
+            { id: "T4-P3-12", test: "T4", passage: "P3", num: 12, term: "draw interest", pos: "(phr)", meaning: "thu hút sự quan tâm", collocations: "", core: true },
+            { id: "T4-P3-13", test: "T4", passage: "P3", num: 13, term: "in the hope of something", pos: "(phr)", meaning: "với hy vọng đạt được điều gì đó", collocations: "", core: true },
+            { id: "T4-P3-14", test: "T4", passage: "P3", num: 14, term: "feast", pos: "(n)", meaning: "bữa tiệc linh đình / sự thỏa mãn lớn", collocations: "a visual feast, mental feast", core: false },
+            { id: "T4-P3-15", test: "T4", passage: "P3", num: 15, term: "mental challenge", pos: "(n)", meaning: "thử thách về mặt trí não", collocations: "", core: false },
+            { id: "T4-P3-16", test: "T4", passage: "P3", num: 16, term: "accomplish", pos: "(v)", meaning: "hoàn thành / đạt được", collocations: "", core: true },
+            { id: "T4-P3-17", test: "T4", passage: "P3", num: 17, term: "astonishing", pos: "(adj)", meaning: "đáng kinh ngạc", collocations: "", core: true },
+            { id: "T4-P3-18", test: "T4", passage: "P3", num: 18, term: "tournament", pos: "(n)", meaning: "giải đấu", collocations: "", core: false },
+            { id: "T4-P3-19", test: "T4", passage: "P3", num: 19, term: "crown", pos: "(v, n)", meaning: "(v) trao vương miện / tôn vinh / (n) vương miện", collocations: "crown the champion", core: false },
+            { id: "T4-P3-20", test: "T4", passage: "P3", num: 20, term: "the uninitiated", pos: "(n)", meaning: "người chưa có kinh nghiệm / người ngoài ngành", collocations: "", core: false },
+            { id: "T4-P3-21", test: "T4", passage: "P3", num: 21, term: "play out", pos: "(phr)", meaning: "diễn ra đến hồi kết / xảy ra trong thực tế", collocations: "", core: true },
+            { id: "T4-P3-22", test: "T4", passage: "P3", num: 22, term: "defence / defense", pos: "(n)", meaning: "sự phòng thủ / biện hộ", collocations: "legal defence", core: false },
+            { id: "T4-P3-23", test: "T4", passage: "P3", num: 23, term: "be capable of something → capability", pos: "(adj phr → n)", meaning: "có khả năng làm gì đó → khả năng / năng lực", collocations: "", core: true },
+            { id: "T4-P3-24", test: "T4", passage: "P3", num: 24, term: "faithful → faithfully", pos: "(adj → adv)", meaning: "trung thành / chính xác → một cách trung thành / chính xác", collocations: "a faithful copy", core: false },
+            { id: "T4-P3-25", test: "T4", passage: "P3", num: 25, term: "memorize", pos: "(v)", meaning: "ghi nhớ / học thuộc", collocations: "", core: false },
+            { id: "T4-P3-26", test: "T4", passage: "P3", num: 26, term: "tough", pos: "(adj)", meaning: "khó khăn / cứng rắn / bền bỉ", collocations: "", core: false },
+            { id: "T4-P3-27", test: "T4", passage: "P3", num: 27, term: "taxing", pos: "(adj)", meaning: "rất mệt mỏi, tiêu hao sức lực", collocations: "", core: true },
+            { id: "T4-P3-28", test: "T4", passage: "P3", num: 28, term: "exhaustion", pos: "(n)", meaning: "kiệt sức", collocations: "", core: false },
+            { id: "T4-P3-29", test: "T4", passage: "P3", num: 29, term: "get patchy", pos: "(phr)", meaning: "trở nên chắp vá / không ổn định", collocations: "memory gets patchy", core: true },
+            { id: "T4-P3-30", test: "T4", passage: "P3", num: 30, term: "recall", pos: "(v)", meaning: "nhớ lại / thu hồi", collocations: "recall information", core: true },
+            { id: "T4-P3-31", test: "T4", passage: "P3", num: 31, term: "assess → assessment", pos: "(v → n)", meaning: "đánh giá → sự đánh giá / bài đánh giá", collocations: "", core: true },
+            { id: "T4-P3-32", test: "T4", passage: "P3", num: 32, term: "exceptional", pos: "(adj)", meaning: "xuất sắc / vượt trội", collocations: "", core: true },
+            { id: "T4-P3-33", test: "T4", passage: "P3", num: 33, term: "supremely gifted", pos: "(adj)", meaning: "có năng khiếu cực kỳ xuất chúng", collocations: "", core: true },
+            { id: "T4-P3-34", test: "T4", passage: "P3", num: 34, term: "tentative", pos: "(adj)", meaning: "do dự / chưa chắc chắn", collocations: "", core: true },
+            { id: "T4-P3-35", test: "T4", passage: "P3", num: 35, term: "frontoparietal control network", pos: "(n)", meaning: "mạng lưới kiểm soát trán–đỉnh (liên quan chức năng não bộ điều hành & tập trung)", collocations: "", core: false },
+            { id: "T4-P3-36", test: "T4", passage: "P3", num: 36, term: "allocate → allocation", pos: "(v → n)", meaning: "phân bổ / cấp phát → sự phân bổ", collocations: "", core: true },
+            { id: "T4-P3-37", test: "T4", passage: "P3", num: 37, term: "extraordinary", pos: "(adj)", meaning: "phi thường / khác thường", collocations: "extraordinary ability", core: true },
+            { id: "T4-P3-38", test: "T4", passage: "P3", num: 38, term: "dedicate", pos: "(v)", meaning: "cống hiến / dành tâm huyết", collocations: "dedicate time to", core: true },
+            { id: "T4-P3-39", test: "T4", passage: "P3", num: 39, term: "obsession", pos: "(n)", meaning: "sự ám ảnh", collocations: "", core: true },
+            { id: "T4-P3-40", test: "T4", passage: "P3", num: 40, term: "claim the title", pos: "(phr)", meaning: "giành chức vô địch", collocations: "", core: false },
+            { id: "T4-P3-41", test: "T4", passage: "P3", num: 41, term: "priority", pos: "(n)", meaning: "ưu tiên", collocations: "", core: true },
+            { id: "T4-P3-42", test: "T4", passage: "P3", num: 42, term: "forthcoming", pos: "(adj)", meaning: "sắp tới / cởi mở, sẵn sàng chia sẻ", collocations: "", core: true },
+            { id: "T4-P3-43", test: "T4", passage: "P3", num: 43, term: "string", pos: "(n)", meaning: "sợi dây / chuỗi", collocations: "a string of successes", core: true }
+        ];
+
+        // LocalStorage Persistence
+        const STORAGE_KEY = 'cam17_reading_tests_1_to_4_v1';
+        let savedState = { mastered: [], starred: [] };
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) savedState = JSON.parse(raw);
+        } catch (err) {
+            console.warn('LocalStorage unavailable:', err);
+        }
+
+        const state = {
+            test: 'T1', // 'T1' | 'T2' | 'T3' | 'T4'
+            passage: 'all', // 'all' | 'P1' | 'P2' | 'P3'
+            sortByPriority: false,
+            hideVi: false,
+            hideEn: false,
+            statusFilter: 'all', // 'all' | 'starred' | 'mastered'
+            searchQuery: '',
+            masteredSet: new Set(savedState.mastered || []),
+            starredSet: new Set(savedState.starred || []),
+            // Flashcard State
+            fcList: [],
+            fcIndex: 0,
+            fcFlipped: false,
+            // Mini-Quiz State
+            quizQuestions: [],
+            quizIndex: 0,
+            quizScore: 0,
+            quizAnswered: false
+        };
+
+        function persistProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    mastered: Array.from(state.masteredSet),
+                    starred: Array.from(state.starredSet)
+                }));
+            } catch (err) {
+                console.warn('Could not save progress:', err);
+            }
+            updateStats();
+        }
+
+        function getCurrentTestItems() {
+            return VOCAB_DATA.filter(item => item.test === state.test);
+        }
+
+        function getPassageFullLabel(testKey, passageKey) {
+            const meta = TEST_PASSAGE_META[testKey];
+            if (!meta || !meta.passages[passageKey]) return passageKey;
+            return `${meta.passages[passageKey].short}: ${meta.passages[passageKey].title}`;
+        }
+
+        // Update Stats & Progress Bar for Active Test
+        function updateStats() {
+            const testItems = getCurrentTestItems();
+            const total = testItems.length;
+            const coreCount = testItems.filter(i => i.core).length;
+            const masteredCount = testItems.filter(i => state.masteredSet.has(i.id)).length;
+            const starredCount = testItems.filter(i => state.starredSet.has(i.id)).length;
+            const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+
+            const testNumLabel = TEST_PASSAGE_META[state.test]?.testTitle || state.test;
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statCore').textContent = coreCount;
+            document.getElementById('statMastered').textContent = masteredCount;
+            document.getElementById('statMasteredDenom').textContent = `/${total}`;
+            document.getElementById('countMastered').textContent = masteredCount;
+            document.getElementById('countStarred').textContent = starredCount;
+            document.getElementById('progressLabel').textContent = `Tiến độ ghi nhớ ${testNumLabel}`;
+            document.getElementById('progressPercent').textContent = `${pct}%`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        // Render Dynamic Passage Filter Buttons for Selected Test
+        function renderPassageTabs() {
+            const testItems = getCurrentTestItems();
+            const meta = TEST_PASSAGE_META[state.test];
+            const passageTabsEl = document.getElementById('passageTabs');
+
+            const p1Count = testItems.filter(i => i.passage === 'P1').length;
+            const p2Count = testItems.filter(i => i.passage === 'P2').length;
+            const p3Count = testItems.filter(i => i.passage === 'P3').length;
+
+            const tabs = [
+                { key: 'all', label: `Tất cả Passages (${testItems.length})` },
+                { key: 'P1', label: `P1: ${meta.passages.P1.title} (${p1Count})` },
+                { key: 'P2', label: `P2: ${meta.passages.P2.title} (${p2Count})` },
+                { key: 'P3', label: `P3: ${meta.passages.P3.title} (${p3Count})` }
+            ];
+
+            passageTabsEl.innerHTML = tabs.map(t => {
+                const isActive = state.passage === t.key;
+                return `
+                <button data-passage="${t.key}" class="passage-tab ${isActive ? 'active bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'} px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+                    ${t.label}
+                </button>`;
+            }).join('');
+
+            passageTabsEl.querySelectorAll('.passage-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.passage = btn.dataset.passage;
+                    renderPassageTabs();
+                    renderCards();
+                });
+            });
+        }
+
+        // Web Speech API Text-to-Speech Pronunciation
+        function speakWord(rawText, btnEl = null) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            const cleanText = rawText
+                .replace(/><+/g, ', ')
+                .replace(/→/g, ', ')
+                .replace(/\(\+.*?\)/g, '')
+                .replace(/\+ something/gi, '')
+                .replace(/\+ on\/upon/gi, ' on')
+                .replace(/Ving/gi, 'something')
+                .replace(/\//g, ' or ')
+                .replace(/\(.*?\)/g, '')
+                .trim();
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            const accent = document.getElementById('voiceAccent').value || 'en-GB';
+            utterance.lang = accent;
+            utterance.rate = 0.92;
+
+            const voices = window.speechSynthesis.getVoices();
+            const matchedVoice = voices.find(v => v.lang === accent) || voices.find(v => v.lang.startsWith('en'));
+            if (matchedVoice) utterance.voice = matchedVoice;
+
+            if (btnEl) {
+                btnEl.classList.add('text-indigo-600', 'scale-110');
+                utterance.onend = () => btnEl.classList.remove('text-indigo-600', 'scale-110');
+                utterance.onerror = () => btnEl.classList.remove('text-indigo-600', 'scale-110');
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        // Compute Filtered & Sorted List
+        function getFilteredVocab() {
+            const q = state.searchQuery.trim().toLowerCase();
+            const baseList = getCurrentTestItems();
+
+            let list = baseList.filter(item => {
+                if (state.passage !== 'all' && item.passage !== state.passage) return false;
+                if (state.statusFilter === 'starred' && !state.starredSet.has(item.id)) return false;
+                if (state.statusFilter === 'mastered' && !state.masteredSet.has(item.id)) return false;
+
+                if (q) {
+                    const haystack = `${item.term} ${item.pos} ${item.meaning} ${item.collocations}`.toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+
+            // Sort: Original Order vs IELTS Core Priority
+            const passageRank = { P1: 1, P2: 2, P3: 3 };
+            if (state.sortByPriority) {
+                list = [...list].sort((a, b) => {
+                    if (a.core !== b.core) return a.core ? -1 : 1;
+                    if (passageRank[a.passage] !== passageRank[b.passage]) {
+                        return passageRank[a.passage] - passageRank[b.passage];
+                    }
+                    return a.num - b.num;
+                });
+            } else {
+                list = [...list].sort((a, b) => {
+                    if (passageRank[a.passage] !== passageRank[b.passage]) {
+                        return passageRank[a.passage] - passageRank[b.passage];
+                    }
+                    return a.num - b.num;
+                });
+            }
+
+            return list;
+        }
+
+        function getPassageBadgeStyle(passage) {
+            switch (passage) {
+                case 'P1':
+                    return 'bg-blue-50 text-blue-700 border-blue-200';
+                case 'P2':
+                    return 'bg-purple-50 text-purple-700 border-purple-200';
+                case 'P3':
+                    return 'bg-teal-50 text-teal-700 border-teal-200';
+                default:
+                    return 'bg-slate-100 text-slate-700 border-slate-200';
+            }
+        }
+
+        // Render Cards Grid
+        function renderCards() {
+            const grid = document.getElementById('vocabGrid');
+            const emptyState = document.getElementById('emptyState');
+            const items = getFilteredVocab();
+            const testTitle = TEST_PASSAGE_META[state.test]?.testTitle || state.test;
+            const passageScopeLabel = state.passage === 'all'
+                ? 'All Passages'
+                : `${TEST_PASSAGE_META[state.test].passages[state.passage].short}: ${TEST_PASSAGE_META[state.test].passages[state.passage].title}`;
+
+            document.getElementById('resultSummary').innerHTML =
+                `<strong>${testTitle}</strong> (${passageScopeLabel}) • Hiển thị <strong class="text-slate-900">${items.length}</strong> từ vựng` +
+                (state.sortByPriority ? ` <span class="text-amber-600 font-semibold">(Ưu tiên IELTS Core ⭐ lên trước)</span>` : '');
+
+            if (items.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = items.map(item => {
+                const isMastered = state.masteredSet.has(item.id);
+                const isStarred = state.starredSet.has(item.id);
+                const badgeClass = getPassageBadgeStyle(item.passage);
+
+                let cardBorder = 'border-slate-200 hover:border-indigo-300';
+                let cardBg = 'bg-white';
+                if (isMastered) {
+                    cardBorder = 'border-emerald-300';
+                    cardBg = 'bg-emerald-50/25';
+                } else if (item.core && state.sortByPriority) {
+                    cardBorder = 'border-amber-300/90 hover:border-amber-400';
+                }
+
+                return `
+                <article class="vocab-card ${cardBg} rounded-xl border ${cardBorder} p-4 sm:p-5 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between relative group">
+                    <div>
+                        <!-- Top Row: Number, Passage Badge, IELTS Core Badge & Action Icons -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-mono text-[11px] font-semibold text-slate-400">#${item.num}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${badgeClass}">
+                                    ${item.passage}
+                                </span>
+                                ${item.core ? `
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300/80 inline-flex items-center gap-0.5">
+                                        IELTS Core ⭐
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- Need Review Star & Learned Check Controls -->
+                            <div class="flex items-center gap-1 shrink-0 no-print">
+                                <button onclick="toggleStar('${item.id}')" title="${isStarred ? 'Bỏ đánh dấu cần ôn' : 'Đánh dấu cần ôn tập'}"
+                                    class="p-1.5 rounded-lg transition-colors ${isStarred ? 'text-amber-500 bg-amber-50' : 'text-slate-300 hover:text-amber-500 hover:bg-slate-100'}">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                </button>
+                                <button onclick="toggleMastered('${item.id}')" title="${isMastered ? 'Đã thuộc từ này' : 'Đánh dấu đã thuộc'}"
+                                    class="p-1.5 rounded-lg transition-colors ${isMastered ? 'text-emerald-600 bg-emerald-100/80' : 'text-slate-300 hover:text-emerald-600 hover:bg-slate-100'}">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- English Term + Speaker -->
+                        <div class="flex items-start justify-between gap-2">
+                            <div onclick="revealSingle(this)" class="flex-1 rounded-lg ${state.hideEn ? 'masked-content p-1.5 -m-1.5' : ''}">
+                                <div class="mask-text">
+                                    <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 leading-snug inline">
+                                        ${item.term}
+                                    </h3>
+                                    <span class="font-mono text-xs font-semibold text-indigo-600 ml-1">${item.pos}</span>
+                                </div>
+                            </div>
+
+                            <button onclick="speakWord('${item.term.replace(/'/g, "\\'")}', this)" title="Nghe phát âm"
+                                class="no-print shrink-0 p-2 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 transition-all active:scale-90">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vietnamese Meaning + Collocations Box (Blurrable for Self-Test) -->
+                    <div onclick="revealSingle(this)" class="mt-3.5 pt-3 border-t border-slate-100 rounded-lg ${state.hideVi ? 'masked-content p-2 bg-slate-50' : ''}">
+                        <div class="mask-text space-y-2">
+                            <div class="text-sm font-medium text-slate-700 leading-relaxed">
+                                ${item.meaning}
+                            </div>
+                            ${item.collocations ? `
+                                <div class="px-2.5 py-1.5 rounded-md bg-indigo-50/85 border border-indigo-100 text-xs font-medium text-indigo-900 leading-snug">
+                                    💡 <span class="font-semibold">Collocations / Ví dụ:</span> ${item.collocations}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        window.revealSingle = function(el) {
+            if (el.classList.contains('masked-content')) {
+                el.classList.toggle('revealed');
+            }
+        };
+
+        window.toggleMastered = function(id) {
+            if (state.masteredSet.has(id)) {
+                state.masteredSet.delete(id);
+            } else {
+                state.masteredSet.add(id);
+                state.starredSet.delete(id);
+            }
+            persistProgress();
+            renderCards();
+        };
+
+        window.toggleStar = function(id) {
+            if (state.starredSet.has(id)) {
+                state.starredSet.delete(id);
+            } else {
+                state.starredSet.add(id);
+            }
+            persistProgress();
+            renderCards();
+        };
+
+        // Top Test Switcher Tabs (Test 1, Test 2, Test 3, Test 4)
+        document.querySelectorAll('.test-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.test-tab').forEach(b => {
+                    b.classList.remove('active', 'bg-slate-900', 'text-white', 'shadow-xs');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.add('active', 'bg-slate-900', 'text-white', 'shadow-xs');
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+
+                state.test = btn.dataset.test;
+                state.passage = 'all';
+                updateStats();
+                renderPassageTabs();
+                renderCards();
+            });
+        });
+
+        // IELTS Core Priority Sort Toggle
+        const sortPriorityBtn = document.getElementById('sortPriorityBtn');
+        sortPriorityBtn.addEventListener('click', () => {
+            state.sortByPriority = !state.sortByPriority;
+            const label = document.getElementById('sortPriorityLabel');
+            if (state.sortByPriority) {
+                sortPriorityBtn.classList.remove('bg-amber-50', 'text-amber-800', 'border-amber-300');
+                sortPriorityBtn.classList.add('bg-amber-500', 'text-white', 'border-amber-600', 'shadow-xs');
+                label.textContent = 'IELTS Core ⭐ trước';
+            } else {
+                sortPriorityBtn.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
+                sortPriorityBtn.classList.remove('bg-amber-500', 'text-white', 'border-amber-600', 'shadow-xs');
+                label.textContent = 'Thứ tự gốc';
+            }
+            renderCards();
+        });
+
+        // Toggle Hide Vietnamese Meaning
+        const toggleHideViBtn = document.getElementById('toggleHideViBtn');
+        toggleHideViBtn.addEventListener('click', () => {
+            state.hideVi = !state.hideVi;
+            const icon = document.getElementById('hideViIcon');
+            if (state.hideVi) {
+                toggleHideViBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+                toggleHideViBtn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-xs');
+                icon.textContent = '👁️';
+            } else {
+                toggleHideViBtn.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+                toggleHideViBtn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-xs');
+                icon.textContent = '🙈';
+            }
+            renderCards();
+        });
+
+        // Toggle Hide English Term
+        const toggleHideEnBtn = document.getElementById('toggleHideEnBtn');
+        toggleHideEnBtn.addEventListener('click', () => {
+            state.hideEn = !state.hideEn;
+            const icon = document.getElementById('hideEnIcon');
+            if (state.hideEn) {
+                toggleHideEnBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+                toggleHideEnBtn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-xs');
+                icon.textContent = '👁️';
+            } else {
+                toggleHideEnBtn.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+                toggleHideEnBtn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-xs');
+                icon.textContent = '🔤';
+            }
+            renderCards();
+        });
+
+        // Status Filter Pills
+        document.querySelectorAll('.status-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.status-filter').forEach(b => {
+                    b.classList.remove('active', 'bg-white', 'text-slate-800', 'shadow-xs');
+                    b.classList.add('text-slate-600');
+                });
+                btn.classList.add('active', 'bg-white', 'text-slate-800', 'shadow-xs');
+                btn.classList.remove('text-slate-600');
+                state.statusFilter = btn.dataset.status;
+                renderCards();
+            });
+        });
+
+        // Search Input
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+            renderCards();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderCards();
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            state.passage = 'all';
+            state.statusFilter = 'all';
+            state.searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            document.querySelector('.status-filter[data-status="all"]').click();
+            renderPassageTabs();
+            renderCards();
+        });
+
+        // Reset Current Test Progress Confirmation Modal
+        const confirmModal = document.getElementById('confirmModal');
+        document.getElementById('resetProgressBtn').addEventListener('click', () => confirmModal.classList.remove('hidden'));
+        document.getElementById('cancelResetBtn').addEventListener('click', () => confirmModal.classList.add('hidden'));
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+            const currentIds = new Set(getCurrentTestItems().map(i => i.id));
+            currentIds.forEach(id => {
+                state.masteredSet.delete(id);
+                state.starredSet.delete(id);
+            });
+            persistProgress();
+            renderCards();
+            confirmModal.classList.add('hidden');
+        });
+
+        // =====================================================================
+        // FLASHCARD PRACTICE MODAL
+        // =====================================================================
+        const flashcardModal = document.getElementById('flashcardModal');
+        const flashcardBox = document.getElementById('flashcardBox');
+
+        function renderFlashcard() {
+            if (state.fcList.length === 0) return;
+            const item = state.fcList[state.fcIndex];
+            state.fcFlipped = false;
+
+            document.getElementById('fcCounter').textContent = `${state.fcIndex + 1} / ${state.fcList.length}`;
+            document.getElementById('fcSectionBadge').textContent = `${TEST_PASSAGE_META[item.test].testTitle} • ${getPassageFullLabel(item.test, item.passage)}`;
+            document.getElementById('fcPriorityBadge').classList.toggle('hidden', !item.core);
+
+            document.getElementById('fcPos').textContent = item.pos;
+            document.getElementById('fcTerm').textContent = item.term;
+            document.getElementById('fcMeaning').textContent = item.meaning;
+
+            const colocEl = document.getElementById('fcCollocationsBack');
+            if (item.collocations) {
+                colocEl.classList.remove('hidden');
+                colocEl.innerHTML = `💡 <strong>Collocations / Ví dụ:</strong> ${item.collocations}`;
+            } else {
+                colocEl.classList.add('hidden');
+            }
+
+            document.getElementById('fcFront').classList.remove('hidden');
+            document.getElementById('fcBack').classList.add('hidden');
+        }
+
+        function flipFlashcard() {
+            state.fcFlipped = !state.fcFlipped;
+            document.getElementById('fcFront').classList.toggle('hidden', state.fcFlipped);
+            document.getElementById('fcBack').classList.toggle('hidden', !state.fcFlipped);
+        }
+
+        document.getElementById('openFlashcardBtn').addEventListener('click', () => {
+            const currentFiltered = getFilteredVocab();
+            state.fcList = currentFiltered.length > 0 ? [...currentFiltered] : [...getCurrentTestItems()];
+            state.fcIndex = 0;
+            flashcardModal.classList.remove('hidden');
+            renderFlashcard();
+        });
+
+        document.getElementById('closeFlashcardBtn').addEventListener('click', () => {
+            flashcardModal.classList.add('hidden');
+            renderCards();
+        });
+
+        flashcardBox.addEventListener('click', (e) => {
+            if (e.target.closest('#fcSpeakBtn')) return;
+            flipFlashcard();
+        });
+
+        document.getElementById('fcSpeakBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const item = state.fcList[state.fcIndex];
+            if (item) speakWord(item.term, e.currentTarget);
+        });
+
+        document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+            for (let i = state.fcList.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [state.fcList[i], state.fcList[j]] = [state.fcList[j], state.fcList[i]];
+            }
+            state.fcIndex = 0;
+            renderFlashcard();
+        });
+
+        document.getElementById('fcPrevBtn').addEventListener('click', () => {
+            state.fcIndex = (state.fcIndex - 1 + state.fcList.length) % state.fcList.length;
+            renderFlashcard();
+        });
+
+        document.getElementById('fcMarkReviewBtn').addEventListener('click', () => {
+            const item = state.fcList[state.fcIndex];
+            if (item) {
+                state.starredSet.add(item.id);
+                state.masteredSet.delete(item.id);
+                persistProgress();
+            }
+            state.fcIndex = (state.fcIndex + 1) % state.fcList.length;
+            renderFlashcard();
+        });
+
+        document.getElementById('fcMarkMasteredBtn').addEventListener('click', () => {
+            const item = state.fcList[state.fcIndex];
+            if (item) {
+                state.masteredSet.add(item.id);
+                state.starredSet.delete(item.id);
+                persistProgress();
+            }
+            state.fcIndex = (state.fcIndex + 1) % state.fcList.length;
+            renderFlashcard();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!flashcardModal.classList.contains('hidden')) {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flipFlashcard();
+                } else if (e.code === 'ArrowRight') {
+                    state.fcIndex = (state.fcIndex + 1) % state.fcList.length;
+                    renderFlashcard();
+                } else if (e.code === 'ArrowLeft') {
+                    state.fcIndex = (state.fcIndex - 1 + state.fcList.length) % state.fcList.length;
+                    renderFlashcard();
+                } else if (e.key.toLowerCase() === 'a') {
+                    const item = state.fcList[state.fcIndex];
+                    if (item) speakWord(item.term);
+                } else if (e.code === 'Escape') {
+                    flashcardModal.classList.add('hidden');
+                    renderCards();
+                }
+            }
+        });
+
+        // =====================================================================
+        // MINI-QUIZ MODAL (10 QUESTIONS SCOPED PER TEST / PASSAGE)
+        // =====================================================================
+        const quizModal = document.getElementById('quizModal');
+
+        function startMiniQuiz() {
+            const filtered = getFilteredVocab();
+            const testPool = getCurrentTestItems();
+            const pool = filtered.length >= 10 ? filtered : (testPool.length >= 10 ? testPool : VOCAB_DATA);
+            const shuffled = [...pool].sort(() => Math.random() - 0.5);
+            const selected = shuffled.slice(0, 10);
+
+            state.quizQuestions = selected.map(target => {
+                const targetLen = target.meaning.length;
+                const candidates = VOCAB_DATA
+                    .filter(w => w.id !== target.id && w.meaning !== target.meaning)
+                    .sort((a, b) => Math.abs(a.meaning.length - targetLen) - Math.abs(b.meaning.length - targetLen));
+
+                const topCandidates = candidates.slice(0, 16).sort(() => Math.random() - 0.5).slice(0, 3);
+                const options = [
+                    { text: target.meaning, isCorrect: true },
+                    ...topCandidates.map(c => ({ text: c.meaning, isCorrect: false }))
+                ].sort(() => Math.random() - 0.5);
+
+                return { item: target, options };
+            });
+
+            state.quizIndex = 0;
+            state.quizScore = 0;
+            state.quizAnswered = false;
+
+            document.getElementById('quizBody').classList.remove('hidden');
+            document.getElementById('quizResultScreen').classList.add('hidden');
+            quizModal.classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = state.quizQuestions[state.quizIndex];
+            state.quizAnswered = false;
+
+            document.getElementById('quizProgressText').textContent = `Câu ${state.quizIndex + 1} / ${state.quizQuestions.length}`;
+            document.getElementById('quizScoreBadge').textContent = `Điểm: ${state.quizScore}`;
+            document.getElementById('quizPassageTag').textContent = `${TEST_PASSAGE_META[q.item.test].testTitle} • ${getPassageFullLabel(q.item.test, q.item.passage)}`;
+            document.getElementById('quizQuestionWord').textContent = `${q.item.term} ${q.item.pos}`;
+            document.getElementById('quizFeedback').classList.add('hidden');
+            document.getElementById('quizNextBtn').textContent = state.quizIndex === state.quizQuestions.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
+
+            const optionsEl = document.getElementById('quizOptions');
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsEl.innerHTML = q.options.map((opt, idx) => `
+                <button data-correct="${opt.isCorrect}" class="quiz-opt w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition-all flex items-start gap-3 text-xs sm:text-sm font-medium text-slate-800">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+                    <span class="leading-snug">${opt.text}</span>
+                </button>
+            `).join('');
+
+            optionsEl.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.addEventListener('click', () => handleQuizAnswer(btn, q));
+            });
+        }
+
+        function handleQuizAnswer(selectedBtn, q) {
+            if (state.quizAnswered) return;
+            state.quizAnswered = true;
+
+            const isCorrect = selectedBtn.dataset.correct === 'true';
+            const allBtns = document.querySelectorAll('.quiz-opt');
+
+            allBtns.forEach(b => {
+                b.disabled = true;
+                if (b.dataset.correct === 'true') {
+                    b.classList.remove('border-slate-200');
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950', 'font-semibold');
+                }
+            });
+
+            const fbEl = document.getElementById('quizFeedback');
+            const fbMsg = document.getElementById('quizFeedbackMsg');
+            fbEl.classList.remove('hidden');
+
+            if (isCorrect) {
+                state.quizScore++;
+                document.getElementById('quizScoreBadge').textContent = `Điểm: ${state.quizScore}`;
+                fbMsg.className = 'text-xs sm:text-sm font-bold text-emerald-700';
+                fbMsg.textContent = '✅ Chính xác! Làm tốt lắm.';
+            } else {
+                selectedBtn.classList.remove('border-slate-200');
+                selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                state.starredSet.add(q.item.id);
+                persistProgress();
+                fbMsg.className = 'text-xs sm:text-sm font-semibold text-rose-700';
+                fbMsg.textContent = `❌ Chưa đúng — từ "${q.item.term}" đã được thêm vào danh sách Cần ôn ★.`;
+            }
+        }
+
+        document.getElementById('quizNextBtn').addEventListener('click', () => {
+            if (state.quizIndex < state.quizQuestions.length - 1) {
+                state.quizIndex++;
+                renderQuizQuestion();
+            } else {
+                document.getElementById('quizBody').classList.add('hidden');
+                const resScreen = document.getElementById('quizResultScreen');
+                resScreen.classList.remove('hidden');
+                const score = state.quizScore;
+                document.getElementById('quizResultEmoji').textContent = score >= 8 ? '🏆' : (score >= 5 ? '👍' : '💪');
+                document.getElementById('quizResultSummary').textContent = `Bạn trả lời đúng ${score} / ${state.quizQuestions.length} câu hỏi.`;
+            }
+        });
+
+        document.getElementById('quizSpeakBtn').addEventListener('click', () => {
+            const q = state.quizQuestions[state.quizIndex];
+            if (q) speakWord(q.item.term);
+        });
+
+        document.getElementById('openQuizBtn').addEventListener('click', startMiniQuiz);
+        document.getElementById('quizRetryBtn').addEventListener('click', startMiniQuiz);
+        document.getElementById('closeQuizBtn').addEventListener('click', () => {
+            quizModal.classList.add('hidden');
+            renderCards();
+        });
+        document.getElementById('quizDoneBtn').addEventListener('click', () => {
+            quizModal.classList.add('hidden');
+            renderCards();
+        });
+
+        // Initial Boot
+        updateStats();
+        renderPassageTabs();
+        renderCards();
+    </script>
+</body>
+</html>
